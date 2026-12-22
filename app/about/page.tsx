@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 // Add the full LinkedIn profile URL here to show a LinkedIn link on this page.
-const LINKEDIN_URL = "";
+const LINKEDIN_URL = "https://www.linkedin.com/in/moulik-jindal/";
 
 export default function AboutPage() {
   return (
