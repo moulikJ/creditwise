@@ -1,138 +1,237 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Shell } from "@/components/shell";
 import { CardArt, Button, inr } from "@/components/ui";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { SpotlightLink } from "@/components/spotlight";
+import { CategoryIcon } from "@/components/icons";
 import { cardRepo } from "@/lib/repo";
 import { CARD_CATEGORIES } from "@/lib/types";
 
-const CAT_META: Record<string, { icon: string; blurb: string }> = {
-  Cashback: { icon: "💸", blurb: "Direct money back on every spend" },
-  Travel: { icon: "✈️", blurb: "Miles, lounges and low forex" },
-  Fuel: { icon: "⛽", blurb: "Save big at the pump" },
-  Shopping: { icon: "🛍️", blurb: "Online & retail rewards" },
-  Premium: { icon: "👑", blurb: "Lounges, concierge, high rewards" },
-  Student: { icon: "🎓", blurb: "Easy entry, build your score" },
-  Rewards: { icon: "🎁", blurb: "Flexible points programs" },
-  "Co-brand": { icon: "🤝", blurb: "Brand-specific accelerators" },
+const CAT_BLURB: Record<string, string> = {
+  Cashback: "Direct money back on every spend",
+  Travel: "Miles, lounges and low forex",
+  Fuel: "Save at the pump",
+  Shopping: "Online and retail rewards",
+  Premium: "Lounges, concierge, high rewards",
+  Student: "Easy entry, build your score",
+  Rewards: "Flexible points programmes",
+  "Co-brand": "Brand-specific accelerators",
 };
 
 const VERIFIED_IDS = ["hdfc-pixel-play", "hdfc-swiggy", "airtel-axis", "axis-cashback", "scapia-axis"];
 
 export default function HomePage() {
   const cards = cardRepo.all();
+  const banks = cardRepo.banks();
   const featured = cards.filter((c) => ["amazon-pay-icici", "hdfc-millennia", "scapia-federal", "axis-atlas"].includes(c.id));
   const verifiedCards = cards.filter((c) => VERIFIED_IDS.includes(c.id));
   const counts = CARD_CATEGORIES.map((cat) => ({ cat, n: cards.filter((c) => c.category === cat).length }));
+  const freeCount = cards.filter((c) => c.annualFee === 0).length;
 
   return (
     <Shell>
-      <section className="hero-section relative grid items-center gap-10 overflow-hidden py-8 md:grid-cols-[1.02fr_.98fr] md:py-16">
-        <div className="pointer-events-none absolute -left-24 top-0 h-64 w-64 rounded-full bg-brand-soft opacity-60 blur-3xl" />
+      {/* Hero */}
+      <section className="hero-section relative grid items-center gap-12 pb-10 pt-6 md:grid-cols-[1.05fr_.95fr] md:pt-14">
         <ScrollReveal className="relative">
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">
-            <span className="h-1.5 w-1.5 rounded-full bg-pos" /> Credit card intelligence
-          </span>
-          <h1 className="mt-4 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight md:text-6xl" style={{ fontFamily: "var(--font-display)" }}>
+          <Link href="/methodology" className="glass inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs text-fg-2 transition hover:text-fg">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_var(--color-accent)]" /> Rewards after fees, with the maths shown <span aria-hidden="true">→</span>
+          </Link>
+          <h1 className="mt-6 text-[2.75rem] font-semibold leading-[1.02] sm:text-6xl md:text-[4.5rem]">
             <span className="hero-line"><span>Find the card</span></span>
-            <span className="hero-line"><span>that pays you</span></span>
+            <span className="hero-line"><span>that <span className="serif-accent text-gradient pr-1">pays you</span></span></span>
             <span className="hero-line"><span>the most.</span></span>
           </h1>
-          <p className="mt-5 max-w-xl text-fg-2 md:text-lg md:leading-8">
-            Compare {cards.length} Indian credit cards, calculate your real rewards after fees, and get a personalised recommendation based on how you actually spend.
+          <p className="mt-6 max-w-lg text-base leading-7 text-fg-2 md:text-lg md:leading-8">
+            Compare {cards.length} Indian credit cards, see what each one is really worth after fees, and get a shortlist built around how you actually spend.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <Button href="/recommend" size="lg">Find my best card →</Button>
-            <Button href="/explore" size="lg" variant="secondary">Browse cards</Button>
+            <Button href="/explore" size="lg" variant="secondary">Browse all {cards.length} cards</Button>
           </div>
-          <form action="/explore" className="mt-5 flex max-w-xl items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2.5 shadow-sm transition-all duration-300 focus-within:border-brand focus-within:shadow-md">
-            <span className="text-muted" aria-hidden="true">⌕</span>
-            <input name="q" aria-label="Search cards" placeholder="Search a card, bank or category…" className="min-w-0 flex-1 bg-transparent text-sm outline-none" />
-            <button className="rounded-lg bg-brand px-3 py-1.5 text-sm font-medium text-brand-fg transition hover:opacity-90 active:scale-95">Search</button>
-          </form>
-          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted">
-            <span>✓ Reward maths included</span><span>✓ Fees accounted for</span><span>✓ Issuer-source checks</span><Link href="/methodology" className="text-brand hover:underline">How we calculate →</Link>
-          </div>
+          <dl className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-6">
+            <div><dt className="eyebrow">Cards</dt><dd className="mt-1 text-2xl font-semibold tabular">{cards.length}</dd></div>
+            <div><dt className="eyebrow">Banks</dt><dd className="mt-1 text-2xl font-semibold tabular">{banks.length}</dd></div>
+            <div><dt className="eyebrow">Free for life</dt><dd className="mt-1 text-2xl font-semibold tabular">{freeCount}</dd></div>
+          </dl>
         </ScrollReveal>
 
         <ScrollReveal className="relative hidden md:block" delay={120}>
-          <div className="hero-parallax relative mx-auto h-[390px] max-w-xl">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[330px] overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl shadow-black/5">
+          <div className="hero-parallax relative mx-auto h-[440px] max-w-xl">
+            <div className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand opacity-30 blur-[90px]" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-[360px]">
               {featured.map((c, i) => (
                 <div
                   key={c.id}
                   className="hero-fan absolute"
-                  style={{
-                    left: `${16 + i * 74}px`,
-                    top: `${38 + i * 28}px`,
-                    zIndex: i + 1,
-                    "--i": i,
-                  } as React.CSSProperties}
+                  style={{ left: `${12 + i * 70}px`, top: `${30 + i * 34}px`, zIndex: i + 1, "--i": i } as CSSProperties}
                 >
-                  <div
-                    className="transition-transform duration-500 hover:-translate-y-3 hover:scale-105"
-                    style={{ transform: `rotate(${i * 2 - 3}deg)` }}
-                  >
-                    <div className="hero-float" style={{ animationDelay: `${i * -1.5}s` }}><CardArt card={c} className="h-44 w-72" /></div>
+                  <div style={{ transform: `rotate(${i * 3 - 6}deg)` }}>
+                    <div className="hero-float" style={{ animationDelay: `${i * -1.5}s` }}><CardArt card={c} className="h-48 w-[19rem]" /></div>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="absolute bottom-0 right-0 z-20 w-[270px] rounded-2xl border border-line bg-surface/95 p-4 shadow-xl backdrop-blur">
-              <div className="text-xs text-muted">Start with your spending</div>
-              <div className="mt-1 font-semibold">Get a ranked shortlist in minutes</div>
+            <div className="glass absolute bottom-2 right-0 z-20 w-[280px] rounded-2xl border border-line p-4 shadow-2xl">
+              <div className="eyebrow">How it ranks</div>
+              <div className="mt-2 text-sm font-medium">Net value = rewards + perks − fee</div>
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-2"><div className="h-full w-3/4 rounded-full bg-gradient-to-r from-brand to-accent" /></div>
             </div>
           </div>
         </ScrollReveal>
       </section>
 
-      <ScrollReveal>
-        <section className="mt-4">
-          <div className="flex items-end justify-between gap-4"><div><h2 className="text-lg font-semibold">What are you looking for?</h2><p className="mt-1 text-sm text-muted">Start with a goal instead of scrolling through every card.</p></div><Link href="/explore" className="hidden text-sm font-medium text-brand sm:inline">View all →</Link></div>
-          <div className="scroll-pop-grid mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {counts.map(({ cat, n }) => <Link key={cat} href={`/explore?category=${encodeURIComponent(cat)}`} className="group rounded-xl border border-line bg-surface p-4 transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-lg"><div className="text-2xl transition-transform duration-300 group-hover:scale-125">{CAT_META[cat]?.icon}</div><div className="mt-2 font-medium">{cat}</div><div className="text-xs text-muted">{CAT_META[cat]?.blurb}</div><div className="mt-2 text-xs text-brand">{n} cards →</div></Link>)}
+      {/* Banks covered */}
+      <section className="mt-6" aria-label="Banks covered">
+        <div className="eyebrow text-center">Cards from {banks.length} issuers</div>
+        <div className="marquee mt-5 overflow-hidden">
+          <div className="marquee-track text-sm font-medium text-fg-2">
+            {[...banks, ...banks].map((b, i) => <span key={i} className="whitespace-nowrap" aria-hidden={i >= banks.length}>{b}</span>)}
           </div>
-        </section>
-      </ScrollReveal>
-
-      <ScrollReveal>
-        <section className="mt-12 rounded-2xl border border-line bg-surface p-5 shadow-sm md:p-6">
-          <div className="flex flex-wrap items-end justify-between gap-4"><div><div className="text-xs font-semibold uppercase tracking-wider text-brand">Three clicks, not three hours</div><h2 className="mt-1 text-xl font-semibold">From confused to confident</h2><p className="mt-1 max-w-2xl text-sm text-muted">You don't need to understand every credit-card term before choosing one.</p></div><Button href="/recommend" size="sm">Try the recommender →</Button></div>
-          <div className="mt-6 grid gap-3 md:grid-cols-3">
-            {[{ step: "1", title: "Tell us how you spend", body: "Add rough monthly numbers. No bank statements or complicated forms." }, { step: "2", title: "We do the maths", body: "We account for rewards, fees and the preferences you care about." }, { step: "3", title: "See what fits", body: "Get a shortlist with the estimated annual value and reasons behind it." }].map((x) => <div key={x.step} className="rounded-xl border border-line bg-bg p-4"><div className="grid h-8 w-8 place-items-center rounded-full bg-brand text-sm font-semibold text-brand-fg">{x.step}</div><h3 className="mt-3 font-medium">{x.title}</h3><p className="mt-1 text-sm leading-6 text-fg-2">{x.body}</p></div>)}
-          </div>
-        </section>
-      </ScrollReveal>
-
-      <section className="my-24 overflow-hidden text-center md:my-36" aria-label="CreditWise promise">
-        <p className="statement text-4xl font-semibold leading-tight tracking-tight md:text-7xl" style={{ fontFamily: "var(--font-display)" }}>
-          Every swipe should<br /><span className="text-brand">earn its keep.</span>
-        </p>
-        <p className="mx-auto mt-5 max-w-md text-sm text-fg-2 md:text-base">Rewards after fees, worked out for how you actually spend.</p>
+        </div>
       </section>
 
+      {/* Categories */}
       <ScrollReveal>
-        <section className="mt-10">
-          <div className="flex items-center justify-between"><div><h2 className="text-lg font-semibold">Popular starting points</h2><p className="mt-1 text-sm text-muted">A few cards worth comparing first.</p></div><Link href="/explore" className="text-sm font-medium text-brand">See all →</Link></div>
-          <div className="scroll-pop-grid mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.map((c) => <Link key={c.id} href={`/card/${c.slug}`} className="group rounded-xl border border-line bg-surface p-4 transition-all duration-300 hover:-translate-y-2 hover:border-brand hover:shadow-xl"><div className="overflow-hidden rounded-lg"><div className="transition-transform duration-500 group-hover:scale-105"><CardArt card={c} className="h-28 w-full" /></div></div><div className="mt-3 font-medium">{c.name}</div><div className="text-xs text-muted">{c.bank}</div><div className="mt-2 flex items-center justify-between text-sm"><span className="text-fg-2">{c.annualFee ? inr(c.annualFee) + "/yr" : "Free"}</span><span className="font-medium text-pos">{(c.baseRate * 100).toFixed(1)}%+ back</span></div><div className="mt-3 text-xs font-medium text-brand opacity-0 transition-opacity group-hover:opacity-100">Compare this card →</div></Link>)}
+        <section className="mt-28">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div className="eyebrow">Browse by goal</div>
+              <h2 className="mt-2 text-3xl font-semibold md:text-4xl">What are you <span className="serif-accent">looking for?</span></h2>
+            </div>
+            <Link href="/explore" className="text-sm font-medium text-fg-2 transition hover:text-fg">View all cards →</Link>
+          </div>
+          <div className="scroll-pop-grid mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {counts.map(({ cat, n }) => (
+              <SpotlightLink key={cat} href={`/explore?category=${encodeURIComponent(cat)}`} className="group rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand/50">
+                <div className="grid h-10 w-10 place-items-center rounded-2xl bg-brand-soft text-brand transition-transform duration-300 group-hover:scale-110"><CategoryIcon name={cat} /></div>
+                <div className="mt-5 font-medium">{cat}</div>
+                <div className="mt-1 text-xs leading-5 text-muted">{CAT_BLURB[cat]}</div>
+                <div className="mt-4 font-mono text-xs text-fg-2">{String(n).padStart(2, "0")} cards <span className="inline-block transition-transform group-hover:translate-x-1">→</span></div>
+              </SpotlightLink>
+            ))}
           </div>
         </section>
       </ScrollReveal>
 
+      {/* How it works */}
       <ScrollReveal>
-        <section className="mt-10 rounded-2xl border border-brand/20 bg-brand-soft/40 p-5 md:p-6">
-          <div className="flex flex-wrap items-end justify-between gap-3"><div><div className="mb-2 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-surface px-3 py-1 text-xs font-semibold text-brand"><span className="h-1.5 w-1.5 rounded-full bg-pos" /> Issuer-source checked</div><h2 className="text-xl font-semibold">{verifiedCards.length} cards checked against issuer pages</h2><p className="mt-1 max-w-2xl text-sm text-fg-2">Benefits and fees below were checked against issuer sources on September 15, 2026. Terms can change, so each card keeps its issuer source for checking the latest details.</p></div><Link href="/explore" className="text-sm font-medium text-brand">Explore all {cards.length} cards →</Link></div>
-          <div className="scroll-pop-grid mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {verifiedCards.map((c) => <Link key={c.id} href={`/card/${c.slug}`} className="group rounded-xl border border-line bg-surface p-3 transition-all duration-300 hover:-translate-y-2 hover:border-brand hover:shadow-xl"><div className="overflow-hidden rounded-lg"><div className="transition-transform duration-500 group-hover:scale-105"><CardArt card={c} className="h-24 w-full" /></div></div><div className="mt-3 text-sm font-semibold">{c.name}</div><div className="text-xs text-muted">{c.bank}</div><div className="mt-2 text-xs text-fg-2">{c.annualFee ? inr(c.annualFee) + "/yr" : "Lifetime free"}</div><div className="mt-2 text-xs font-medium text-pos">Issuer checked ✓</div></Link>)}
+        <section className="mt-28 overflow-hidden rounded-3xl border border-line bg-surface p-6 md:p-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div className="eyebrow">Three steps, not three hours</div>
+              <h2 className="mt-2 text-3xl font-semibold md:text-4xl">From confused to <span className="serif-accent text-gradient">confident</span></h2>
+              <p className="mt-2 max-w-xl text-sm text-fg-2">You don&apos;t need to understand every credit-card term before choosing one.</p>
+            </div>
+            <Button href="/recommend" size="sm">Try the recommender →</Button>
+          </div>
+          <div className="scroll-pop-grid mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
+            {[
+              { step: "01", title: "Tell us how you spend", body: "Add rough monthly numbers. No bank statements or complicated forms." },
+              { step: "02", title: "We do the maths", body: "Rewards, caps, fee waivers and the preferences you care about." },
+              { step: "03", title: "See what fits", body: "A ranked shortlist with the yearly value and the reasons behind it." },
+            ].map((x) => (
+              <div key={x.step} className="bg-surface p-6">
+                <div className="font-mono text-sm text-brand">{x.step}</div>
+                <h3 className="mt-6 text-lg font-medium">{x.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-fg-2">{x.body}</p>
+              </div>
+            ))}
           </div>
         </section>
       </ScrollReveal>
 
+      {/* Statement */}
+      <section className="my-32 overflow-hidden text-center md:my-44" aria-label="CreditWise promise">
+        <p className="statement text-5xl font-semibold leading-[1.02] md:text-8xl">
+          Every swipe should<br /><span className="serif-accent text-gradient">earn its keep.</span>
+        </p>
+        <p className="mx-auto mt-6 max-w-md text-sm text-fg-2 md:text-base">Rewards after fees, worked out for how you actually spend.</p>
+      </section>
+
+      {/* Popular */}
       <ScrollReveal>
-        <section className="mt-12">
-          <div className="mb-4"><h2 className="text-lg font-semibold">Not sure where to start?</h2><p className="mt-1 text-sm text-muted">Use the tool that matches what you already know.</p></div>
-          <div className="scroll-pop-grid grid gap-4 sm:grid-cols-3">
-            {[{ t: "I want a recommendation", d: "Enter your monthly spending and get ranked cards.", href: "/recommend", c: "Start here →" }, { t: "I have 2–3 cards in mind", d: "Put them side-by-side and compare fees, rewards and perks.", href: "/compare", c: "Compare cards →" }, { t: "I want to understand credit cards", d: "Plain-English guides on scores, fees, rewards and common mistakes.", href: "/learn", c: "Learn the basics →" }].map((x) => <Link key={x.href} href={x.href} className="group rounded-xl border border-line bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-lg"><div className="font-medium">{x.t}</div><div className="mt-1 text-sm text-fg-2">{x.d}</div><div className="mt-4 text-xs font-medium text-brand">{x.c}</div></Link>)}
+        <section>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div className="eyebrow">Popular starting points</div>
+              <h2 className="mt-2 text-3xl font-semibold md:text-4xl">Worth comparing <span className="serif-accent">first</span></h2>
+            </div>
+            <Link href="/explore" className="text-sm font-medium text-fg-2 transition hover:text-fg">See all →</Link>
+          </div>
+          <div className="scroll-pop-grid mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {featured.map((c) => (
+              <Link key={c.id} href={`/card/${c.slug}`} className="group rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-brand/50">
+                <div className="transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-1.5deg]"><CardArt card={c} className="aspect-[1.586] w-full" /></div>
+                <div className="mt-4 font-medium">{c.name}</div>
+                <div className="text-xs text-muted">{c.bank}</div>
+                <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-sm">
+                  <span className="text-fg-2">{c.annualFee ? inr(c.annualFee) + "/yr" : "Free"}</span>
+                  <span className="font-mono text-xs font-medium text-pos">{(c.baseRate * 100).toFixed(1)}%+ back</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </ScrollReveal>
+
+      {/* Issuer checked */}
+      <ScrollReveal>
+        <section className="relative mt-28 overflow-hidden rounded-3xl border border-line bg-surface p-6 md:p-10">
+          <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-accent opacity-10 blur-[80px]" />
+          <div className="relative flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-pos/30 bg-pos-soft px-3 py-1 text-xs font-medium text-pos"><span className="h-1.5 w-1.5 rounded-full bg-pos" /> Issuer-source checked</div>
+              <h2 className="mt-4 text-3xl font-semibold md:text-4xl">{verifiedCards.length} cards checked against <span className="serif-accent">issuer pages</span></h2>
+              <p className="mt-2 max-w-2xl text-sm text-fg-2">Benefits and fees below were checked against issuer sources on September 15, 2026. Terms can change, so each card keeps its issuer source for checking the latest details.</p>
+            </div>
+            <Link href="/explore" className="text-sm font-medium text-fg-2 transition hover:text-fg">Explore all {cards.length} cards →</Link>
+          </div>
+          <div className="scroll-pop-grid relative mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {verifiedCards.map((c) => (
+              <Link key={c.id} href={`/card/${c.slug}`} className="group rounded-2xl border border-line bg-bg/40 p-3 transition-colors hover:border-brand/50">
+                <div className="transition-transform duration-500 group-hover:-translate-y-1"><CardArt card={c} className="aspect-[1.586] w-full" /></div>
+                <div className="mt-3 text-sm font-semibold">{c.name}</div>
+                <div className="text-xs text-muted">{c.bank}</div>
+                <div className="mt-3 flex items-center justify-between text-xs"><span className="text-fg-2">{c.annualFee ? inr(c.annualFee) + "/yr" : "Lifetime free"}</span><span className="text-pos">✓ Checked</span></div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </ScrollReveal>
+
+      {/* Tools */}
+      <ScrollReveal>
+        <section className="mt-28">
+          <div className="eyebrow">Not sure where to start?</div>
+          <h2 className="mt-2 text-3xl font-semibold md:text-4xl">Pick the tool for <span className="serif-accent">what you know</span></h2>
+          <div className="scroll-pop-grid mt-8 grid gap-4 md:grid-cols-3">
+            {[
+              { t: "I want a recommendation", d: "Enter your monthly spending and get ranked cards with reasons.", href: "/recommend", c: "Start here" },
+              { t: "I have 2–3 cards in mind", d: "Put them side by side and compare fees, rewards and perks.", href: "/compare", c: "Compare cards" },
+              { t: "I want to understand credit cards", d: "Plain-English guides on scores, fees, rewards and common mistakes.", href: "/learn", c: "Learn the basics" },
+            ].map((x) => (
+              <SpotlightLink key={x.href} href={x.href} className="group flex min-h-48 flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-brand/50">
+                <div className="text-lg font-medium">{x.t}</div>
+                <div className="mt-2 text-sm leading-6 text-fg-2">{x.d}</div>
+                <div className="mt-auto pt-6 text-sm font-medium text-brand">{x.c} <span className="inline-block transition-transform group-hover:translate-x-1">→</span></div>
+              </SpotlightLink>
+            ))}
+          </div>
+        </section>
+      </ScrollReveal>
+
+      {/* Closing call to action */}
+      <ScrollReveal>
+        <section className="ring-glow relative mt-28 overflow-hidden rounded-3xl bg-surface px-6 py-14 text-center md:py-20">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_50%_0%,color-mix(in_oklab,var(--color-brand)_25%,transparent),transparent_70%)]" />
+          <div className="relative">
+            <h2 className="text-4xl font-semibold md:text-6xl">Your best card is <span className="serif-accent text-gradient">a few numbers away.</span></h2>
+            <p className="mx-auto mt-4 max-w-md text-fg-2">Tell CreditWise roughly how you spend and get a ranked shortlist in minutes.</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button href="/recommend" size="lg">Find my best card →</Button>
+              <Button href="/methodology" size="lg" variant="secondary">How we calculate</Button>
+            </div>
           </div>
         </section>
       </ScrollReveal>

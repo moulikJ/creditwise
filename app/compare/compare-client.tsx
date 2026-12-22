@@ -49,9 +49,9 @@ export function Compare({ cards, preselect }: { cards: CreditCard[]; preselect: 
       )}
 
       {chosen.length === 0 ? (
-        <div className="rounded-xl border border-line bg-surface p-10 text-center text-muted">Add up to 3 cards to compare them side by side.</div>
+        <div className="rounded-2xl border border-line bg-surface p-10 text-center text-muted">Add up to 3 cards to compare them side by side.</div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-line">
+        <div className="overflow-x-auto rounded-2xl border border-line">
           <table className="w-full min-w-[640px] text-sm">
             <thead>
               <tr className="border-b border-line">

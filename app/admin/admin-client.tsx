@@ -46,7 +46,7 @@ export function AdminPanel({ initialCards }: { initialCards: CreditCard[] }) {
           <div className="text-sm text-muted">{cards.length} cards</div>
           <Button size="sm" onClick={() => setEditing({ id: "", name: "" })}>+ Add card</Button>
         </div>
-        <div className="overflow-hidden rounded-xl border border-line">
+        <div className="overflow-hidden rounded-2xl border border-line">
           <table className="w-full text-sm">
             <thead className="bg-surface-2 text-left text-xs uppercase text-muted"><tr><th className="p-3">Card</th><th className="p-3">Category</th><th className="p-3 text-right">Fee</th><th className="p-3"></th></tr></thead>
             <tbody>
@@ -65,7 +65,7 @@ export function AdminPanel({ initialCards }: { initialCards: CreditCard[] }) {
 
       <aside className="lg:sticky lg:top-20 lg:h-fit">
         {editing ? (
-          <div className="rounded-xl border border-line bg-surface p-4">
+          <div className="rounded-2xl border border-line bg-surface p-4">
             <div className="mb-3 font-semibold">{editing.id ? "Edit card" : "New card"}</div>
             <div className="space-y-3">
               {F("id", "ID (slug-safe)")}{F("name", "Name")}{F("bank", "Bank")}{F("category", "Category")}
@@ -77,7 +77,7 @@ export function AdminPanel({ initialCards }: { initialCards: CreditCard[] }) {
             <div className="mt-3 flex gap-2"><Button size="sm" onClick={save}>Save</Button><Button size="sm" variant="ghost" onClick={() => setEditing(null)}>Cancel</Button></div>
           </div>
         ) : (
-          <div className="rounded-xl border border-line bg-surface p-4 text-sm text-muted">
+          <div className="rounded-2xl border border-line bg-surface p-4 text-sm text-muted">
             Select a card to edit, or add a new one. <div className="mt-3"><Link href="/analytics" className="text-brand">View platform analytics →</Link></div>
             {msg && <div className="mt-2">{msg}</div>}
           </div>

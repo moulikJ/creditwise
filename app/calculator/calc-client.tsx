@@ -29,7 +29,7 @@ export function Calculator({ cards, preselect }: { cards: CreditCard[]; preselec
     <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
       {/* Inputs */}
       <div className="space-y-4">
-        <div className="rounded-xl border border-line bg-surface p-4">
+        <div className="rounded-2xl border border-line bg-surface p-4">
           <div className="mb-2 text-sm font-semibold">Monthly spend</div>
           <div className="mb-3 flex gap-2">{Object.keys(PRESET).map((p) => <button key={p} onClick={() => setSpend(PRESET[p])} className="rounded-md border border-line px-2.5 py-1 text-xs hover:border-brand">{p}</button>)}</div>
           <div className="space-y-2">
@@ -44,7 +44,7 @@ export function Calculator({ cards, preselect }: { cards: CreditCard[]; preselec
             ))}
           </div>
         </div>
-        <div className="rounded-xl border border-line bg-surface p-4">
+        <div className="rounded-2xl border border-line bg-surface p-4">
           <div className="mb-2 text-sm font-semibold">Cards ({picked.length})</div>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Add a card…" className="w-full rounded-md border border-line bg-bg px-3 py-2 text-sm outline-none focus:border-brand" />
           {searchResults.map((c) => <button key={c.id} onClick={() => { setPicked([...picked, c.id]); setQ(""); }} className="mt-1 block w-full rounded-md p-2 text-left text-sm hover:bg-surface-2">{c.name} · <span className="text-muted">{c.bank}</span></button>)}
@@ -56,7 +56,7 @@ export function Calculator({ cards, preselect }: { cards: CreditCard[]; preselec
 
       {/* Results */}
       <div className="space-y-4">
-        <div className="rounded-xl border border-line bg-surface p-4">
+        <div className="rounded-2xl border border-line bg-surface p-4">
           <div className="mb-3 text-sm font-semibold">Net annual value (rewards − fee + lounge)</div>
           <div style={{ width: "100%", height: 240 }}>
             <ResponsiveContainer>
@@ -70,7 +70,7 @@ export function Calculator({ cards, preselect }: { cards: CreditCard[]; preselec
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-line">
+        <div className="overflow-x-auto rounded-2xl border border-line">
           <table className="w-full text-sm">
             <thead className="bg-surface-2 text-left text-xs uppercase text-muted"><tr><th className="p-3">Card</th><th className="p-3 text-right">Gross rewards</th><th className="p-3 text-right">Annual fee</th><th className="p-3 text-right">Lounge value</th><th className="p-3 text-right">Net / year</th></tr></thead>
             <tbody>

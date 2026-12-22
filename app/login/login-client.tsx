@@ -17,7 +17,7 @@ export function AuthForm() {
   }
 
   return (
-    <div className="mx-auto max-w-sm rounded-xl border border-line bg-surface p-6">
+    <div className="mx-auto max-w-sm rounded-2xl border border-line bg-surface p-6">
       <div className="mb-4 flex rounded-lg bg-surface-2 p-1 text-sm">
         <button onClick={() => setMode("login")} className={`flex-1 rounded-md py-1.5 ${mode === "login" ? "bg-surface font-medium" : "text-muted"}`}>Sign in</button>
         <button onClick={() => setMode("register")} className={`flex-1 rounded-md py-1.5 ${mode === "register" ? "bg-surface font-medium" : "text-muted"}`}>Create account</button>

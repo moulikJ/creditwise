@@ -34,7 +34,7 @@ export function Advisor() {
   }
 
   return (
-    <div className="mx-auto flex h-[70vh] max-w-2xl flex-col rounded-xl border border-line bg-surface">
+    <div className="mx-auto flex h-[70vh] max-w-2xl flex-col rounded-2xl border border-line bg-surface">
       <div className="flex-1 space-y-4 overflow-y-auto p-4">
         {msgs.map((m, i) => (
           <div key={i} className={m.role === "user" ? "flex justify-end" : ""}>

@@ -50,7 +50,7 @@ export function Recommender({ allCards }: { allCards: CreditCard[] }) {
     return (
       <div className="max-w-2xl">
         <button onClick={() => setStep(2)} className="text-sm text-brand">← Back to recommended cards</button>
-        <div className="mt-4 rounded-xl border border-line bg-surface p-5">
+        <div className="mt-4 rounded-2xl border border-line bg-surface p-5">
           <div className="flex flex-wrap items-start gap-4">
             <CardArt card={active} className="h-24 w-40" />
             <div className="flex-1">
@@ -83,7 +83,7 @@ export function Recommender({ allCards }: { allCards: CreditCard[] }) {
         <p className="text-sm text-muted">Ranked by real net value for your spend{owned.length ? `, excluding the ${owned.length} card${owned.length > 1 ? "s" : ""} you already hold` : ""}.</p>
         <div className="mt-4 space-y-3">
           {results.map((r, i) => (
-            <div key={r.card.id} className="rounded-xl border border-line bg-surface p-4">
+            <div key={r.card.id} className="rounded-2xl border border-line bg-surface p-4">
               <div className="flex flex-wrap items-start gap-4">
                 <CardArt card={r.card} className="h-16 w-24 sm:h-20 sm:w-32" />
                 <div className="flex-1">
@@ -113,7 +113,7 @@ export function Recommender({ allCards }: { allCards: CreditCard[] }) {
     const total = SPEND_CATEGORIES.reduce((s, c) => s + (spend[c.key] || 0), 0);
     return (
       <div className="max-w-2xl">
-        <div className="rounded-xl border border-line bg-surface p-5">
+        <div className="rounded-2xl border border-line bg-surface p-5">
           <div className="flex items-center justify-between">
             <div className="text-sm font-semibold">1 · How do you spend each month?</div>
             <div className="flex gap-2">{Object.keys(PRESET).map((p) => <button key={p} onClick={() => setSpend(PRESET[p])} className="rounded-md border border-line px-2.5 py-1 text-xs hover:border-brand">{p}</button>)}</div>
@@ -136,7 +136,7 @@ export function Recommender({ allCards }: { allCards: CreditCard[] }) {
   // ---------- Step 1: details (age, income, existing cards, optional score) ----------
   return (
     <div className="max-w-2xl">
-      <div className="rounded-xl border border-line bg-surface p-5">
+      <div className="rounded-2xl border border-line bg-surface p-5">
         <div className="text-sm font-semibold">2 · A few details so we only suggest cards you'll get</div>
         <div className="mt-4 space-y-5">
           {/* Age */}

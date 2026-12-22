@@ -94,11 +94,11 @@ export function Explorer({ cards, banks, initialCategory, initialQuery }: {
         </div>
 
         {filtered.length === 0 ? (
-          <div className="rounded-xl border border-line bg-surface p-10 text-center text-muted">No cards match these filters.</div>
+          <div className="rounded-2xl border border-line bg-surface p-10 text-center text-muted">No cards match these filters.</div>
         ) : view === "grid" ? (
           <div className="stagger-in grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {filtered.map((c) => (
-              <Link key={c.id} href={`/card/${c.slug}`} className="lift rounded-xl border border-line bg-surface p-4 hover:border-brand">
+              <Link key={c.id} href={`/card/${c.slug}`} className="lift rounded-2xl border border-line bg-surface p-4 hover:border-brand">
                 <div className="flex items-start justify-between">
                   <CardArt card={c} className="h-24 w-40" />
                   <Badge tone="brand">{c.category}</Badge>
@@ -114,7 +114,7 @@ export function Explorer({ cards, banks, initialCategory, initialQuery }: {
             ))}
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-line">
+          <div className="overflow-x-auto rounded-2xl border border-line">
             <table className="w-full text-sm">
               <thead className="bg-surface-2 text-left text-xs uppercase tracking-wide text-muted">
                 <tr><th className="p-3">Card</th><th className="p-3">Category</th><th className="p-3 text-right">Annual fee</th><th className="p-3 text-right">Base reward</th><th className="p-3 text-right">Lounge</th><th className="p-3 text-right">Forex</th></tr>

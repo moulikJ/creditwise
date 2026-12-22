@@ -51,13 +51,13 @@ export default async function CardDetail({ params }: { params: Promise<{ slug: s
               ["Base reward", (card.baseRate * 100).toFixed(1) + "%"],
               ["Forex markup", card.forexMarkup + "%"],
             ].map(([l, v]) => (
-              <div key={l} className="rounded-xl border border-line bg-surface p-3"><div className="text-xs text-muted">{l}</div><div className="mt-1 font-semibold tabular">{v}</div></div>
+              <div key={l} className="rounded-2xl border border-line bg-surface p-3"><div className="text-xs text-muted">{l}</div><div className="mt-1 font-semibold tabular">{v}</div></div>
             ))}
           </div>
 
           {/* Reward structure */}
           <Section title="Reward structure">
-            <div className="overflow-x-auto rounded-xl border border-line">
+            <div className="overflow-x-auto rounded-2xl border border-line">
               <table className="w-full min-w-[420px] text-sm">
                 <thead className="bg-surface-2 text-left text-xs uppercase text-muted"><tr><th className="p-3">Category</th><th className="p-3 text-right">Reward rate</th><th className="p-3 text-right">Monthly cap</th></tr></thead>
                 <tbody>
@@ -96,15 +96,15 @@ export default async function CardDetail({ params }: { params: Promise<{ slug: s
           {/* Pros & cons */}
           <Section title="Pros & cons">
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-line bg-pos-soft/40 p-4"><div className="mb-2 text-sm font-semibold text-pos">Pros</div><ul className="space-y-1.5 text-sm">{card.pros.map((p, i) => <li key={i}>✓ {p}</li>)}</ul></div>
-              <div className="rounded-xl border border-line bg-surface-2 p-4"><div className="mb-2 text-sm font-semibold text-warn">Cons</div><ul className="space-y-1.5 text-sm">{card.cons.map((p, i) => <li key={i}>– {p}</li>)}</ul></div>
+              <div className="rounded-2xl border border-line bg-pos-soft/40 p-4"><div className="mb-2 text-sm font-semibold text-pos">Pros</div><ul className="space-y-1.5 text-sm">{card.pros.map((p, i) => <li key={i}>✓ {p}</li>)}</ul></div>
+              <div className="rounded-2xl border border-line bg-surface-2 p-4"><div className="mb-2 text-sm font-semibold text-warn">Cons</div><ul className="space-y-1.5 text-sm">{card.cons.map((p, i) => <li key={i}>– {p}</li>)}</ul></div>
             </div>
           </Section>
         </div>
 
         {/* Sidebar: eligibility + similar */}
         <aside className="space-y-4 lg:sticky lg:top-20 lg:h-fit">
-          <div className="rounded-xl border border-line bg-surface p-5">
+          <div className="rounded-2xl border border-line bg-surface p-5">
             <div className="text-sm font-semibold">Eligibility</div>
             <dl className="mt-3 space-y-2 text-sm">
               <Row k="Min. income" v={inr(card.minIncomeAnnual) + "/yr"} />
@@ -121,7 +121,7 @@ export default async function CardDetail({ params }: { params: Promise<{ slug: s
             </div>
           </div>
           {similar.length > 0 && (
-            <div className="rounded-xl border border-line bg-surface p-5">
+            <div className="rounded-2xl border border-line bg-surface p-5">
               <div className="text-sm font-semibold">Similar cards</div>
               <div className="mt-3 space-y-2">
                 {similar.map((s) => (
