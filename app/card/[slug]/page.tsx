@@ -25,13 +25,13 @@ export default async function CardDetail({ params }: { params: Promise<{ slug: s
     <Shell>
       <Link href="/explore" className="text-sm text-brand">← Back to explore</Link>
       <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_320px]">
-        <div>
+        <div className="min-w-0">
           {/* Header */}
           <div className="flex flex-wrap items-start gap-5">
             <CardArt card={card} className="h-32 w-52" />
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2"><Badge tone="brand">{card.category}</Badge><Badge>{card.tier}</Badge></div>
-              <h1 className="mt-2 text-3xl font-semibold" style={{ fontFamily: "var(--font-display)" }}>{card.name}</h1>
+              <h1 className="mt-2 text-4xl font-semibold tracking-tight">{card.name}</h1>
               <div className="text-fg-2">{card.bank} · {card.network.join(" / ")}</div>
               <div className="mt-3 flex flex-wrap gap-2">
                 <FavButton cardId={card.id} />

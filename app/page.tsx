@@ -52,7 +52,7 @@ export default function HomePage() {
           <dl className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-6">
             <div><dt className="eyebrow">Cards</dt><dd className="mt-1 text-2xl font-semibold tabular">{cards.length}</dd></div>
             <div><dt className="eyebrow">Banks</dt><dd className="mt-1 text-2xl font-semibold tabular">{banks.length}</dd></div>
-            <div><dt className="eyebrow">Free for life</dt><dd className="mt-1 text-2xl font-semibold tabular">{freeCount}</dd></div>
+            <div><dt className="eyebrow">No fee</dt><dd className="mt-1 text-2xl font-semibold tabular">{freeCount}</dd></div>
           </dl>
         </ScrollReveal>
 
