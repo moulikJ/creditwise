@@ -41,7 +41,7 @@ npm run build && npm run start
 3. (Optional) set `AUTH_SECRET` env var to a strong random string for production JWTs.
 
 ## Notes
-- The card dataset (`lib/seed.ts`, 35 cards) uses realistic approximations for education, **not** official bank terms.
+- The card dataset (`lib/seed.ts` plus issuer-checked cards in `lib/verified-cards.ts`, 38 cards in total) uses realistic approximations for education, **not** official bank terms.
 - Demo convenience: registering with an email containing "admin" provisions an admin account so `/admin` is reachable.
 - The data layer persists to a JSON file locally and to `/tmp` on Vercel. For real persistence, migrate `lib/repo.ts` to Postgres using `db/schema.sql`.
 
@@ -55,7 +55,7 @@ app/
 components/      ui, header, shell, fav-button, theme-script
 lib/
   types.ts       domain model
-  seed.ts        35-card dataset + 4 articles
+  seed.ts        base card dataset + 4 articles
   engine.ts      reward valuation, eligibility, recommendation scoring
   repo.ts        repository layer (swap to Postgres here)
   auth.ts        JWT session + password hashing

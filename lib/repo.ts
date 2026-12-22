@@ -22,7 +22,12 @@ interface DB {
   events: AnalyticsEvent[];
 }
 
-const ALL_CARDS = [...SEED_CARDS, ...VERIFIED_CARDS];
+// Verified entries replace any seed entry with the same id, so no card shows twice.
+const VERIFIED_IDS = new Set(VERIFIED_CARDS.map((c) => c.id));
+const ALL_CARDS = [...SEED_CARDS.filter((c) => !VERIFIED_IDS.has(c.id)), ...VERIFIED_CARDS];
+
+/** Number of cards in the dataset. Use this wherever the site states a card count. */
+export const CARD_COUNT = ALL_CARDS.length;
 
 // On Vercel/serverless the project dir is read-only; only /tmp is writable.
 const WRITABLE_BASE = process.env.VERCEL ? "/tmp" : process.cwd();

@@ -19,9 +19,13 @@ export async function Shell({ children }: { children: React.ReactNode }) {
             <Link href="/compare" className="hover:text-brand">Compare</Link>
             <Link href="/recommend" className="hover:text-brand">Recommend</Link>
             <Link href="/learn" className="hover:text-brand">Learn</Link>
+            <Link href="/methodology" className="hover:text-brand">Methodology</Link>
+            <Link href="/about" className="hover:text-brand">About</Link>
+            <Link href="/privacy" className="hover:text-brand">Privacy</Link>
+            <Link href="/terms" className="hover:text-brand">Terms</Link>
           </div>
         </div>
-        <div className="border-t border-line px-4 py-3 text-center text-[11px] leading-5 text-muted sm:px-6">Educational tool, not financial advice. Card terms and reward rates can change; check the issuer's current terms before applying.</div>
+        <div className="border-t border-line px-4 py-3 text-center text-[11px] leading-5 text-muted sm:px-6">Educational tool, not financial advice. No affiliate links; rankings follow the published methodology. Card terms and reward rates can change; check the issuer's current terms before applying.</div>
       </footer>
     </div>
   );

@@ -28,7 +28,7 @@ export function Header({ user }: { user: { name: string; role: string } | null }
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-sm text-brand-fg shadow-sm">C</span>
           <span className="text-[15px] tracking-tight">CreditWise</span>
         </Link>
-        <span className="hidden text-xs text-muted lg:inline">Created by <span className="font-medium text-fg-2">Moulik Jindal</span></span>
+        <Link href="/about" className="hidden text-xs text-muted hover:text-brand lg:inline">Created by <span className="font-medium text-fg-2">Moulik Jindal</span></Link>
         <nav className="ml-3 hidden items-center gap-1 md:flex" aria-label="Primary navigation">
           {NAV.map((n) => {
             const active = path === n.href || path.startsWith(n.href + "/");

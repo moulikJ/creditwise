@@ -36,7 +36,7 @@ export default function HomePage() {
             Find the card that pays you the most.
           </h1>
           <p className="mt-5 max-w-xl text-fg-2 md:text-lg md:leading-8">
-            Compare {cards.length}+ Indian credit cards, calculate your real rewards after fees, and get a personalised recommendation based on how you actually spend.
+            Compare {cards.length} Indian credit cards, calculate your real rewards after fees, and get a personalised recommendation based on how you actually spend.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button href="/recommend" size="lg">Find my best card →</Button>
@@ -48,7 +48,7 @@ export default function HomePage() {
             <button className="rounded-lg bg-brand px-3 py-1.5 text-sm font-medium text-brand-fg transition hover:opacity-90 active:scale-95">Search</button>
           </form>
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted">
-            <span>✓ Reward maths included</span><span>✓ Fees accounted for</span><span>✓ Issuer-source checks</span>
+            <span>✓ Reward maths included</span><span>✓ Fees accounted for</span><span>✓ Issuer-source checks</span><Link href="/methodology" className="text-brand hover:underline">How we calculate →</Link>
           </div>
         </ScrollReveal>
 
@@ -111,7 +111,7 @@ export default function HomePage() {
 
       <ScrollReveal>
         <section className="mt-10 rounded-2xl border border-brand/20 bg-brand-soft/40 p-5 md:p-6">
-          <div className="flex flex-wrap items-end justify-between gap-3"><div><div className="mb-2 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-surface px-3 py-1 text-xs font-semibold text-brand"><span className="h-1.5 w-1.5 rounded-full bg-pos" /> Issuer-source checked</div><h2 className="text-xl font-semibold">5 new cards, verified from issuer pages</h2><p className="mt-1 max-w-2xl text-sm text-fg-2">Benefits and fees below were checked against issuer sources on September 15, 2026. Terms can change, so each card keeps its issuer source for checking the latest details.</p></div><Link href="/explore" className="text-sm font-medium text-brand">Explore all {cards.length} cards →</Link></div>
+          <div className="flex flex-wrap items-end justify-between gap-3"><div><div className="mb-2 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-surface px-3 py-1 text-xs font-semibold text-brand"><span className="h-1.5 w-1.5 rounded-full bg-pos" /> Issuer-source checked</div><h2 className="text-xl font-semibold">{verifiedCards.length} cards checked against issuer pages</h2><p className="mt-1 max-w-2xl text-sm text-fg-2">Benefits and fees below were checked against issuer sources on September 15, 2026. Terms can change, so each card keeps its issuer source for checking the latest details.</p></div><Link href="/explore" className="text-sm font-medium text-brand">Explore all {cards.length} cards →</Link></div>
           <div className="scroll-pop-grid mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {verifiedCards.map((c) => <Link key={c.id} href={`/card/${c.slug}`} className="group rounded-xl border border-line bg-surface p-3 transition-all duration-300 hover:-translate-y-2 hover:border-brand hover:shadow-xl"><div className="overflow-hidden rounded-lg"><div className="transition-transform duration-500 group-hover:scale-105"><CardArt card={c} className="h-24 w-full" /></div></div><div className="mt-3 text-sm font-semibold">{c.name}</div><div className="text-xs text-muted">{c.bank}</div><div className="mt-2 text-xs text-fg-2">{c.annualFee ? inr(c.annualFee) + "/yr" : "Lifetime free"}</div><div className="mt-2 text-xs font-medium text-pos">Issuer checked ✓</div></Link>)}
           </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeScript } from "@/components/theme-script";
+import { CARD_COUNT } from "@/lib/repo";
 
 export const metadata: Metadata = {
   title: {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   keywords: ["credit cards india","credit card comparison","reward calculator","best credit card","cashback cards","travel credit cards"],
   openGraph: {
     title: "CreditWise — Find the right credit card",
-    description: "Compare 30+ Indian credit cards, calculate real rewards, and get personalised recommendations.",
+    description: `Compare ${CARD_COUNT} Indian credit cards, calculate real rewards, and get personalised recommendations.`,
     type: "website",
   },
 };

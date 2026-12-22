@@ -46,7 +46,7 @@ export const VERIFIED_CARDS: CreditCard[] = [
   {
     id: "hdfc-swiggy",
     slug: "hdfc-swiggy",
-    name: "Swiggy HDFC Bank Credit Card",
+    name: "Swiggy HDFC",
     bank: "HDFC Bank",
     network: ["Mastercard"],
     category: "Co-brand",
@@ -84,7 +84,7 @@ export const VERIFIED_CARDS: CreditCard[] = [
   {
     id: "airtel-axis",
     slug: "airtel-axis",
-    name: "Airtel Axis Bank",
+    name: "Airtel Axis",
     bank: "Axis Bank",
     network: ["Mastercard"],
     category: "Co-brand",
@@ -120,7 +120,7 @@ export const VERIFIED_CARDS: CreditCard[] = [
   {
     id: "axis-cashback",
     slug: "axis-cashback",
-    name: "Cashback Credit Card",
+    name: "Cashback",
     bank: "Axis Bank",
     network: ["Visa"],
     category: "Cashback",
@@ -157,7 +157,7 @@ export const VERIFIED_CARDS: CreditCard[] = [
   {
     id: "scapia-axis",
     slug: "scapia-axis",
-    name: "Scapia Axis Bank",
+    name: "Scapia Axis",
     bank: "Axis Bank",
     network: ["Mastercard", "RuPay"],
     category: "Travel",
