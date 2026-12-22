@@ -26,14 +26,15 @@ export default function HomePage() {
 
   return (
     <Shell>
-      <section className="relative grid items-center gap-10 overflow-hidden py-8 md:grid-cols-[1.02fr_.98fr] md:py-16">
+      <section className="hero-section relative grid items-center gap-10 overflow-hidden py-8 md:grid-cols-[1.02fr_.98fr] md:py-16">
         <div className="pointer-events-none absolute -left-24 top-0 h-64 w-64 rounded-full bg-brand-soft opacity-60 blur-3xl" />
         <ScrollReveal className="relative">
           <span className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">
             <span className="h-1.5 w-1.5 rounded-full bg-pos" /> Credit card intelligence
           </span>
           <h1 className="mt-4 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight md:text-6xl" style={{ fontFamily: "var(--font-display)" }}>
-            Find the card that pays you the most.
+            <span className="hero-line"><span>Find the card that</span></span>
+            <span className="hero-line"><span>pays you the most.</span></span>
           </h1>
           <p className="mt-5 max-w-xl text-fg-2 md:text-lg md:leading-8">
             Compare {cards.length} Indian credit cards, calculate your real rewards after fees, and get a personalised recommendation based on how you actually spend.
@@ -53,17 +54,18 @@ export default function HomePage() {
         </ScrollReveal>
 
         <ScrollReveal className="relative hidden md:block" delay={120}>
-          <div className="relative mx-auto h-[390px] max-w-xl">
+          <div className="hero-parallax relative mx-auto h-[390px] max-w-xl">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-[330px] overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl shadow-black/5">
               {featured.map((c, i) => (
                 <div
                   key={c.id}
-                  className="absolute"
+                  className="hero-fan absolute"
                   style={{
                     left: `${16 + i * 74}px`,
                     top: `${38 + i * 28}px`,
                     zIndex: i + 1,
-                  }}
+                    "--i": i,
+                  } as React.CSSProperties}
                 >
                   <div
                     className="transition-transform duration-500 hover:-translate-y-3 hover:scale-105"
@@ -99,6 +101,13 @@ export default function HomePage() {
           </div>
         </section>
       </ScrollReveal>
+
+      <section className="my-24 overflow-hidden text-center md:my-36" aria-label="CreditWise promise">
+        <p className="statement text-4xl font-semibold leading-tight tracking-tight md:text-7xl" style={{ fontFamily: "var(--font-display)" }}>
+          Every swipe should<br /><span className="text-brand">earn its keep.</span>
+        </p>
+        <p className="mx-auto mt-5 max-w-md text-sm text-fg-2 md:text-base">Rewards after fees, worked out for how you actually spend.</p>
+      </section>
 
       <ScrollReveal>
         <section className="mt-10">

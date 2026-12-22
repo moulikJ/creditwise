@@ -146,3 +146,73 @@ a:hover .card-art::after { animation: cw-sheen 900ms ease-out; }
   .page-enter, .stagger-in > *, .hero-float, a:hover .card-art::after { animation: none !important; }
   .lift, .lift:hover, .lift:active { transform: none; transition: none; }
 }
+
+/* ---------- Scroll-driven motion (v2) ---------- */
+@keyframes cw-rise {
+  from { opacity: 0; transform: perspective(1200px) translate3d(0, 90px, 0) scale(0.9) rotateX(10deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cw-card-in {
+  from { opacity: 0; transform: perspective(900px) translate3d(0, 70px, 0) rotateX(28deg) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cw-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes cw-parallax { to { transform: translate3d(0, -110px, 0) rotate(-4deg) scale(0.96); } }
+@keyframes cw-statement {
+  from { opacity: 0.15; transform: scale(0.82); letter-spacing: 0.12em; }
+  to { opacity: 1; transform: none; letter-spacing: -0.02em; }
+}
+@keyframes cw-line-up { from { transform: translate3d(0, 105%, 0); } to { transform: none; } }
+@keyframes cw-fan {
+  from { opacity: 0; transform: translate(calc(var(--i) * -74px), calc(var(--i) * -28px + 40px)) rotate(-8deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.scroll-progress { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Hero headline: each line rises out of a mask. */
+  .hero-line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+  .hero-line > span { display: inline-block; animation: cw-line-up 900ms cubic-bezier(0.19, 1, 0.22, 1) both; }
+  .hero-line:nth-child(2) > span { animation-delay: 120ms; }
+
+  /* Hero cards fan out from a single stack on load. */
+  .hero-fan { animation: cw-fan 1100ms cubic-bezier(0.19, 1, 0.22, 1) both; animation-delay: calc(250ms + var(--i) * 110ms); }
+
+  @supports (animation-timeline: scroll()) {
+    /* Reading progress bar along the top. */
+    .scroll-progress {
+      display: block; position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60;
+      background: linear-gradient(90deg, var(--color-brand), var(--color-pos));
+      transform-origin: 0 50%;
+      animation: cw-grow-x linear both; animation-timeline: scroll(root);
+    }
+
+    /* Hero card stack drifts up and tilts as you scroll past it. */
+    .hero-parallax { animation: cw-parallax linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Sections rise, grow and straighten as they scroll into view. */
+    .scroll-reveal, .scroll-reveal.is-visible {
+      transition: none;
+      animation: cw-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+    .hero-section .scroll-reveal { animation: none; opacity: 1; transform: none; }
+
+    /* Cards tip up into place one by one, driven by scroll. */
+    .scroll-pop-grid > *, .scroll-reveal.is-visible .scroll-pop-grid > *, .stagger-in > * {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+      animation: cw-card-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+
+    /* Big statement line scales up and tightens as it crosses the screen. */
+    .statement { animation: cw-statement linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }
+  }
+}
