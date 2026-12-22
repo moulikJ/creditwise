@@ -33,8 +33,9 @@ export default function HomePage() {
             <span className="h-1.5 w-1.5 rounded-full bg-pos" /> Credit card intelligence
           </span>
           <h1 className="mt-4 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight md:text-6xl" style={{ fontFamily: "var(--font-display)" }}>
-            <span className="hero-line"><span>Find the card that</span></span>
-            <span className="hero-line"><span>pays you the most.</span></span>
+            <span className="hero-line"><span>Find the card</span></span>
+            <span className="hero-line"><span>that pays you</span></span>
+            <span className="hero-line"><span>the most.</span></span>
           </h1>
           <p className="mt-5 max-w-xl text-fg-2 md:text-lg md:leading-8">
             Compare {cards.length} Indian credit cards, calculate your real rewards after fees, and get a personalised recommendation based on how you actually spend.
