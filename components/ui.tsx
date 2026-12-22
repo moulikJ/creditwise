@@ -24,10 +24,10 @@ export function CardArt({ card, className = "" }: { card: CreditCard; className?
     >
       <div className="relative flex h-full flex-col justify-between p-[9%]">
         <div className="flex items-start justify-between">
-          <div className="text-[clamp(6px,0.9vw,10px)] font-medium uppercase tracking-[0.12em] opacity-80">{card.bank}</div>
+          <div className="ca-text text-[clamp(6px,0.9vw,10px)] font-medium uppercase tracking-[0.12em] opacity-80">{card.bank}</div>
           <div className="chip h-[18%] min-h-2 w-[14%] min-w-3" />
         </div>
-        <div className="flex items-end justify-between gap-2 leading-tight">
+        <div className="ca-text flex items-end justify-between gap-2 leading-tight">
           <div className="text-[clamp(8px,1.2vw,13px)] font-semibold tracking-tight">{card.name}</div>
           {network && <div className="text-[clamp(6px,0.8vw,9px)] font-semibold uppercase italic tracking-wide opacity-80">{network}</div>}
         </div>
