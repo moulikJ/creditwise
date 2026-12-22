@@ -18,7 +18,7 @@ export function Card({ children, className = "" }: { children: React.ReactNode; 
 export function CardArt({ card, className = "" }: { card: CreditCard; className?: string }) {
   return (
     <div
-      className={`relative shrink-0 overflow-hidden rounded-lg text-white shadow-sm ${className}`}
+      className={`card-art relative shrink-0 overflow-hidden rounded-lg text-white shadow-sm ${className}`}
       style={{ background: `linear-gradient(135deg, ${card.color}, ${shade(card.color, -22)})` }}
     >
       <div className="flex h-full flex-col justify-between p-2">
@@ -54,7 +54,7 @@ export function Button({
     ghost: "text-fg-2 hover:text-fg hover:bg-surface-2",
   };
   const s: Record<string, string> = { sm: "px-3 py-1.5 text-sm", md: "px-4 py-2 text-sm", lg: "px-5 py-2.5 text-base" };
-  const cls = `inline-flex items-center justify-center gap-2 rounded-lg font-medium transition disabled:opacity-50 disabled:cursor-not-allowed ${v[variant]} ${s[size]} ${className}`;
+  const cls = `inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed ${v[variant]} ${s[size]} ${className}`;
   if (href) return <Link href={href} className={cls}>{children}</Link>;
   return <button type={type ?? "button"} onClick={onClick} disabled={disabled} className={cls}>{children}</button>;
 }

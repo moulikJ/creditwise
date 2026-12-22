@@ -96,9 +96,9 @@ export function Explorer({ cards, banks, initialCategory, initialQuery }: {
         {filtered.length === 0 ? (
           <div className="rounded-xl border border-line bg-surface p-10 text-center text-muted">No cards match these filters.</div>
         ) : view === "grid" ? (
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="stagger-in grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {filtered.map((c) => (
-              <Link key={c.id} href={`/card/${c.slug}`} className="rounded-xl border border-line bg-surface p-4 transition hover:shadow-sm hover:border-brand">
+              <Link key={c.id} href={`/card/${c.slug}`} className="lift rounded-xl border border-line bg-surface p-4 hover:border-brand">
                 <div className="flex items-start justify-between">
                   <CardArt card={c} className="h-24 w-40" />
                   <Badge tone="brand">{c.category}</Badge>

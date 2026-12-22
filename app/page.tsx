@@ -69,7 +69,7 @@ export default function HomePage() {
                     className="transition-transform duration-500 hover:-translate-y-3 hover:scale-105"
                     style={{ transform: `rotate(${i * 2 - 3}deg)` }}
                   >
-                    <CardArt card={c} className="h-44 w-72" />
+                    <div className="hero-float" style={{ animationDelay: `${i * -1.5}s` }}><CardArt card={c} className="h-44 w-72" /></div>
                   </div>
                 </div>
               ))}

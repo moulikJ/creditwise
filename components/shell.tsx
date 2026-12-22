@@ -7,7 +7,7 @@ export async function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-bg text-fg">
       <Header user={user ? { name: user.name, role: user.role } : null} />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6">{children}</main>
+      <main className="page-enter mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6">{children}</main>
       <footer className="mt-16 border-t border-line bg-surface">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-end md:justify-between">
           <div>
