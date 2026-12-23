@@ -27,8 +27,8 @@ export default async function CardDetail({ params }: { params: Promise<{ slug: s
       <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_320px]">
         <div className="min-w-0">
           {/* Header */}
-          <div className="flex flex-wrap items-start gap-5">
-            <CardArt card={card} className="h-32 w-52" />
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+            <CardArt card={card} className="aspect-[1.586] w-full max-w-[17rem] sm:w-56" />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2"><Badge tone="brand">{card.category}</Badge><Badge>{card.tier}</Badge></div>
               <h1 className="mt-2 text-4xl font-semibold tracking-tight">{card.name}</h1>

@@ -58,7 +58,7 @@ export default function HomePage() {
         </ScrollReveal>
 
         <div className="relative min-w-0">
-          <div className="pointer-events-none absolute -inset-10 rounded-full bg-brand opacity-20 blur-[100px]" />
+          <div className="pointer-events-none absolute inset-0 rounded-full bg-brand opacity-20 blur-[100px]" />
           <HeroMeter cards={cards} />
         </div>
       </section>
