@@ -1,6 +1,6 @@
 import type { CreditCard } from "./types";
 
-// Twelve popular cards added on 2026-12-23. Fees were checked on issuer pages where they could be read.
+// Popular cards added on 2026-12-23 (twelve, plus the Eternal SBI Card). Fees were checked on issuer pages where they could be read.
 // Cards whose earn rates could only be confirmed on aggregator sites are marked unverified, so the site labels them as indicative.
 export const NEW_CARDS: CreditCard[] = [
 // CARD: HDFC Bank Diners Club Black Metal Edition
@@ -312,6 +312,33 @@ export const NEW_CARDS: CreditCard[] = [
   cons: ["Cashback capped at ₹1,500 per cycle", "No fuel cashback or lounge access", "Cashback redeemable only from ₹2,500"],
   verified: true, verifiedOn: "2026-12-23", officialUrl: "https://www.sc.bank.in/credit-cards/smart-credit-card/",
 },
+  {
+    id: "eternal-sbi", slug: "eternal-sbi", name: "Eternal SBI Card", bank: "SBI Card",
+    network: ["Mastercard", "RuPay"], category: "Co-brand", tier: "Entry", color: "#e23744",
+    joiningFee: 499, annualFee: 499, annualFeeWaiver: 200000,
+    baseRate: 0.01,
+    // Zomato, District, Bistro and Blinkit discounts share one ₹2,000 monthly cap, split here across dining and groceries.
+    rewardRules: [
+      { category: "dining", rate: 0.10, monthlyCapValue: 1000 },
+      { category: "groceries", rate: 0.05, monthlyCapValue: 1000 },
+      { category: "travel", rate: 0.05, monthlyCapValue: 500 },
+      { category: "upi", rate: 0.01 },
+      { category: "other", rate: 0.01, monthlyCapValue: 500 },
+      { category: "fuel", rate: 0 },
+      { category: "bills", rate: 0 },
+    ],
+    rewardCurrency: "Cashback", pointValue: 1,
+    minIncomeAnnual: 0, minCreditScore: 0, minAge: 21,
+    loungeVisitsDomestic: 0, loungeVisitsIntl: 0, forexMarkup: 3.5,
+    welcomeBonusValue: 0, welcomeBonusDesc: "Six months of Zomato Gold membership.",
+    benefits: ["10% instant discount on Zomato, District and Bistro", "5% instant discount on Blinkit (10% on beauty and electronics)", "5% cashback on Uber, ixigo, Urban Company and Apollo 24|7", "1% cashback on other spends, including UPI to merchants"],
+    bestFor: ["Zomato regulars", "Blinkit orders", "Food delivery"],
+    summary: "SBI Card's co-branded card with Eternal, Zomato's parent, giving instant discounts across Zomato, Blinkit, District and Bistro.",
+    pros: ["10% off on Zomato and District", "Works on RuPay UPI", "Low ₹499 fee with a ₹2 lakh waiver"],
+    cons: ["Eternal app discounts share one ₹2,000 monthly cap", "Base cashback capped at ₹500 a month", "Applications opened in phases from October 2026"],
+    verified: false,
+    officialUrl: "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/eternal-sbi-card/Eternal-SBI-Card-T-and-C-Booklet.pdf",
+  },
 ];
 
 const UNVERIFIED = new Set(["sbi-card-elite", "sbi-simplysave", "axis-select", "axis-my-zone", "icici-hpcl-super-saver", "indusind-eazydiner", "sc-smart"]);
