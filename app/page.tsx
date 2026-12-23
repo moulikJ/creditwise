@@ -34,11 +34,11 @@ export default function HomePage() {
     <Shell>
       {/* Hero */}
       <section className="hero-section relative grid items-center gap-12 pb-10 pt-6 lg:grid-cols-[1.1fr_.9fr] lg:gap-16 md:pt-16">
-        <ScrollReveal className="relative">
+        <ScrollReveal className="relative min-w-0">
           <Link href="/methodology" className="glass inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs text-fg-2 transition hover:text-fg">
             <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_var(--color-accent)]" /> Rewards after fees, with the maths shown <span aria-hidden="true">→</span>
           </Link>
-          <h1 className="mt-6 text-[3rem] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-7xl xl:text-[5.75rem]">
+          <h1 className="mt-6 text-[2.6rem] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-7xl xl:text-[5.75rem]">
             <span className="hero-line"><span>Find the card</span></span>
             <span className="hero-line"><span>that <span className="serif-accent text-gradient pr-1">pays you</span></span></span>
             <span className="hero-line"><span>the most.</span></span>
@@ -57,7 +57,7 @@ export default function HomePage() {
           </dl>
         </ScrollReveal>
 
-        <div className="relative">
+        <div className="relative min-w-0">
           <div className="pointer-events-none absolute -inset-10 rounded-full bg-brand opacity-20 blur-[100px]" />
           <HeroMeter cards={cards} />
         </div>
