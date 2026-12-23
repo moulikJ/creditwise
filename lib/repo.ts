@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { CARDS as SEED_CARDS, ARTICLES as SEED_ARTICLES } from "./seed";
 import { VERIFIED_CARDS } from "./verified-cards";
+import { NEW_CARDS } from "./new-cards";
 import { CreditCard, User, Favorite, RecommendationRecord, AnalyticsEvent } from "./types";
 
 // ============================================================================
@@ -23,8 +24,9 @@ interface DB {
 }
 
 // Verified entries replace any seed entry with the same id, so no card shows twice.
-const VERIFIED_IDS = new Set(VERIFIED_CARDS.map((c) => c.id));
-const ALL_CARDS = [...SEED_CARDS.filter((c) => !VERIFIED_IDS.has(c.id)), ...VERIFIED_CARDS];
+const EXTRA = [...VERIFIED_CARDS, ...NEW_CARDS];
+const VERIFIED_IDS = new Set(EXTRA.map((c) => c.id));
+const ALL_CARDS = [...SEED_CARDS.filter((c) => !VERIFIED_IDS.has(c.id)), ...EXTRA];
 
 /** Number of cards in the dataset. Use this wherever the site states a card count. */
 export const CARD_COUNT = ALL_CARDS.length;

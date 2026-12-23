@@ -43,7 +43,7 @@ export default function HomePage() {
             <span className="hero-line"><span>that <span className="serif-accent text-gradient pr-1">pays you</span></span></span>
             <span className="hero-line"><span>the most.</span></span>
           </h1>
-          <p className="mt-6 max-w-lg text-[15px] leading-7 text-fg-2 md:text-base">
+          <p className="mt-6 max-w-lg text-base leading-7 text-fg-2 md:text-lg md:leading-8">
             Compare {cards.length} Indian credit cards, see what each one is really worth after fees, and get a shortlist built around how you actually spend.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -96,39 +96,41 @@ export default function HomePage() {
         </section>
       </ScrollReveal>
 
-      {/* How it works: cards stack as you scroll */}
-      <section className="mt-32">
-        <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
-          <div className="lg:sticky lg:top-28 lg:h-fit">
-            <div className="eyebrow">Three steps, not three hours</div>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] md:text-5xl">From confused to <span className="serif-accent text-gradient">confident.</span></h2>
-            <p className="mt-4 max-w-sm text-fg-2">You don&apos;t need to understand every credit-card term before choosing one.</p>
-            <div className="mt-8"><Button href="/recommend">Try the recommender →</Button></div>
+      {/* How it works */}
+      <ScrollReveal>
+        <section className="mt-28">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-xl">
+              <div className="eyebrow">How it works</div>
+              <h2 className="mt-2 text-2xl font-semibold md:text-3xl">From confused to <span className="serif-accent text-gradient">confident</span></h2>
+              <p className="mt-3 text-fg-2">You don&apos;t need to understand every credit-card term before choosing one.</p>
+            </div>
+            <Button href="/recommend" className="self-start md:self-auto">Try the recommender →</Button>
           </div>
-          <div className="space-y-6">
+          <ol className="scroll-pop-grid mt-10 grid gap-4 md:grid-cols-3">
             {[
-              { step: "01", title: "Tell us how you spend", body: "Add rough monthly numbers by category. No bank statements, no documents, no sign-up needed.", tag: "About a minute" },
-              { step: "02", title: "We do the maths", body: "Every card's rewards, monthly caps, fee waivers and your preferences, worked out with rules you can read.", tag: `${cards.length} cards compared` },
-              { step: "03", title: "See what fits", body: "A ranked shortlist with the yearly value after fees and the reasons each card made the cut.", tag: "Reasons included" },
+              { title: "Tell us how you spend", body: "Add rough monthly numbers by category. No bank statements, documents or sign-up needed." },
+              { title: "We do the maths", body: `Rewards, monthly caps, fee waivers and your preferences, worked out across all ${cards.length} cards.` },
+              { title: "See what fits", body: "A ranked shortlist with the yearly value after fees and the reasons each card made the cut." },
             ].map((x, i) => (
-              <div key={x.step} className="stack-card overflow-hidden rounded-3xl border border-line bg-surface p-7 shadow-[0_-20px_60px_-30px_rgb(0_0_0/0.7)] md:p-9" style={{ "--n": i } as CSSProperties}>
-                <div className="flex items-start justify-between gap-6">
-                  <div className="numeral">{x.step}</div>
-                  <span className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-fg-2">{x.tag}</span>
+              <li key={x.title} className="flex flex-col rounded-2xl border border-line bg-surface p-6">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-soft font-mono text-sm font-semibold text-brand">{i + 1}</span>
+                  <span className="h-px flex-1 bg-line" aria-hidden="true" />
                 </div>
-                <h3 className="mt-8 text-xl font-semibold tracking-tight md:text-2xl">{x.title}</h3>
-                <p className="mt-3 max-w-md text-fg-2">{x.body}</p>
-              </div>
+                <h3 className="mt-5 text-lg font-semibold tracking-tight">{x.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-fg-2">{x.body}</p>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ol>
+        </section>
+      </ScrollReveal>
 
       {/* Why it's different: bento */}
       <ScrollReveal>
         <section className="mt-32">
           <div className="eyebrow">Why CreditWise</div>
-          <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-[-0.035em] md:text-5xl">Built to show the working, <span className="serif-accent">not hide it.</span></h2>
+          <h2 className="mt-2 max-w-3xl text-2xl font-semibold md:text-3xl">Built to show the working, <span className="serif-accent">not hide it.</span></h2>
           <div className="scroll-pop-grid mt-10 grid gap-4 md:grid-cols-6">
             <div className="relative overflow-hidden rounded-3xl border border-line bg-surface p-7 md:col-span-4">
               <div className="eyebrow">The formula</div>
