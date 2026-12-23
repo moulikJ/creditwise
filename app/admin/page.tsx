@@ -12,7 +12,7 @@ export default async function AdminPage() {
   if (user.role !== "admin") redirect("/account");
   return (
     <Shell>
-      <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Admin dashboard</h1>
+      <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Admin dashboard</h1>
       <p className="mt-1 text-sm text-fg-2">Manage the card catalogue and review platform analytics.</p>
       <div className="mt-6"><AdminPanel initialCards={cardRepo.all()} /></div>
     </Shell>

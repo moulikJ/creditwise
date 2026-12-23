@@ -17,7 +17,7 @@ export default async function AccountPage() {
   return (
     <Shell>
       <div className="flex items-center justify-between">
-        <div><h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Hi, {user.name.split(" ")[0]}</h1><p className="text-sm text-muted">{user.email}</p></div>
+        <div><h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Hi, {user.name.split(" ")[0]}</h1><p className="text-sm text-muted">{user.email}</p></div>
         <div className="flex gap-2">{user.role === "admin" && <Link href="/admin" className="rounded-lg border border-line px-3 py-2 text-sm">Admin</Link>}<LogoutButton /></div>
       </div>
 

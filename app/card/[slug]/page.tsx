@@ -31,7 +31,7 @@ export default async function CardDetail({ params }: { params: Promise<{ slug: s
             <CardArt card={card} className="aspect-[1.586] w-full max-w-[17rem] sm:w-56" />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2"><Badge tone="brand">{card.category}</Badge><Badge>{card.tier}</Badge></div>
-              <h1 className="mt-2 text-4xl font-semibold tracking-tight">{card.name}</h1>
+              <h1 className="mt-2 text-3xl font-semibold tracking-tight">{card.name}</h1>
               <div className="text-fg-2">{card.bank} · {card.network.join(" / ")}</div>
               <div className="mt-3 flex flex-wrap gap-2">
                 <FavButton cardId={card.id} />

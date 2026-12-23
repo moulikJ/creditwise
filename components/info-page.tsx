@@ -8,8 +8,8 @@ export function InfoPage({ eyebrow, title, intro, updated, children }: {
     <Shell>
       <article className="mx-auto max-w-3xl">
         {eyebrow && <div className="eyebrow">{eyebrow}</div>}
-        <h1 className="mt-2 text-4xl font-semibold leading-tight tracking-tight md:text-6xl">{title}</h1>
-        {intro && <p className="mt-3 text-fg-2 md:text-lg md:leading-8">{intro}</p>}
+        <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight md:text-5xl">{title}</h1>
+        {intro && <p className="mt-3 text-fg-2 md:leading-8">{intro}</p>}
         {updated && <div className="mt-2 text-xs text-muted">Last updated {updated}</div>}
         <div className="stagger-in mt-8 space-y-8">{children}</div>
       </article>

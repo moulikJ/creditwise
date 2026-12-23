@@ -42,7 +42,7 @@
 
 * { box-sizing: border-box; }
 html, body { padding: 0; margin: 0; }
-html { overflow-x: clip; }
+html { overflow-x: clip; font-size: 15px; }
 body { font-family: var(--font-sans); overflow-x: hidden; }
 ::selection { background: var(--color-brand-soft); }
 table { border-collapse: collapse; }
@@ -304,7 +304,7 @@ h1, h2, h3 { letter-spacing: -0.025em; }
 .stack-card { position: sticky; top: calc(96px + var(--n) * 22px); }
 
 /* Huge outlined numerals. */
-.numeral { font-size: clamp(5rem, 12vw, 9rem); line-height: 0.8; font-weight: 600; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, var(--color-fg) 22%, transparent); }
+.numeral { font-size: clamp(3.5rem, 9vw, 6.5rem); line-height: 0.8; font-weight: 600; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, var(--color-fg) 22%, transparent); }
 
 @media (prefers-reduced-motion: reduce) {
   .border-anim { animation: none; }

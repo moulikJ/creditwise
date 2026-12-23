@@ -9,7 +9,7 @@ export default function LearnPage() {
   const articles = articleRepo.all();
   return (
     <Shell>
-      <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Financial education hub</h1>
+      <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Financial education hub</h1>
       <p className="mt-1 text-sm text-fg-2">Plain-English guides to using credit cards well and building healthy credit.</p>
       <div className="stagger-in mt-6 grid gap-4 sm:grid-cols-2">
         {articles.map((a) => (

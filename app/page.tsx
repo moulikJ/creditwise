@@ -38,12 +38,12 @@ export default function HomePage() {
           <Link href="/methodology" className="glass inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs text-fg-2 transition hover:text-fg">
             <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_var(--color-accent)]" /> Rewards after fees, with the maths shown <span aria-hidden="true">→</span>
           </Link>
-          <h1 className="mt-6 text-[2.6rem] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-7xl xl:text-[5.75rem]">
+          <h1 className="mt-6 text-[2.25rem] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-5xl xl:text-[4.25rem]">
             <span className="hero-line"><span>Find the card</span></span>
             <span className="hero-line"><span>that <span className="serif-accent text-gradient pr-1">pays you</span></span></span>
             <span className="hero-line"><span>the most.</span></span>
           </h1>
-          <p className="mt-6 max-w-lg text-base leading-7 text-fg-2 md:text-lg md:leading-8">
+          <p className="mt-6 max-w-lg text-[15px] leading-7 text-fg-2 md:text-base">
             Compare {cards.length} Indian credit cards, see what each one is really worth after fees, and get a shortlist built around how you actually spend.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -79,7 +79,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <div className="eyebrow">Browse by goal</div>
-              <h2 className="mt-2 text-3xl font-semibold md:text-4xl">What are you <span className="serif-accent">looking for?</span></h2>
+              <h2 className="mt-2 text-2xl font-semibold md:text-3xl">What are you <span className="serif-accent">looking for?</span></h2>
             </div>
             <Link href="/explore" className="text-sm font-medium text-fg-2 transition hover:text-fg">View all cards →</Link>
           </div>
@@ -101,7 +101,7 @@ export default function HomePage() {
         <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
           <div className="lg:sticky lg:top-28 lg:h-fit">
             <div className="eyebrow">Three steps, not three hours</div>
-            <h2 className="mt-3 text-4xl font-semibold tracking-[-0.035em] md:text-6xl">From confused to <span className="serif-accent text-gradient">confident.</span></h2>
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] md:text-5xl">From confused to <span className="serif-accent text-gradient">confident.</span></h2>
             <p className="mt-4 max-w-sm text-fg-2">You don&apos;t need to understand every credit-card term before choosing one.</p>
             <div className="mt-8"><Button href="/recommend">Try the recommender →</Button></div>
           </div>
@@ -116,7 +116,7 @@ export default function HomePage() {
                   <div className="numeral">{x.step}</div>
                   <span className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-fg-2">{x.tag}</span>
                 </div>
-                <h3 className="mt-8 text-2xl font-semibold tracking-tight md:text-3xl">{x.title}</h3>
+                <h3 className="mt-8 text-xl font-semibold tracking-tight md:text-2xl">{x.title}</h3>
                 <p className="mt-3 max-w-md text-fg-2">{x.body}</p>
               </div>
             ))}
@@ -128,11 +128,11 @@ export default function HomePage() {
       <ScrollReveal>
         <section className="mt-32">
           <div className="eyebrow">Why CreditWise</div>
-          <h2 className="mt-3 max-w-3xl text-4xl font-semibold tracking-[-0.035em] md:text-6xl">Built to show the working, <span className="serif-accent">not hide it.</span></h2>
+          <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-[-0.035em] md:text-5xl">Built to show the working, <span className="serif-accent">not hide it.</span></h2>
           <div className="scroll-pop-grid mt-10 grid gap-4 md:grid-cols-6">
             <div className="relative overflow-hidden rounded-3xl border border-line bg-surface p-7 md:col-span-4">
               <div className="eyebrow">The formula</div>
-              <div className="mt-6 font-mono text-xl leading-relaxed md:text-3xl">
+              <div className="mt-6 font-mono text-lg leading-relaxed md:text-2xl">
                 <span className="text-pos">rewards</span> <span className="text-muted">+</span> <span className="text-brand">perks</span> <span className="text-muted">−</span> <span className="text-neg">fee</span> <span className="text-muted">=</span> <span className="text-gradient font-semibold">net value</span>
               </div>
               <p className="mt-6 max-w-md text-sm text-fg-2">Caps and fee waivers are applied before anything is ranked, so a big headline rate never hides a big fee.</p>
@@ -140,22 +140,22 @@ export default function HomePage() {
             </div>
             <div className="rounded-3xl border border-line bg-surface p-7 md:col-span-2">
               <div className="eyebrow">Coverage</div>
-              <div className="mt-6 text-7xl font-semibold tracking-[-0.05em] tabular">{cards.length}</div>
+              <div className="mt-6 text-6xl font-semibold tracking-[-0.05em] tabular">{cards.length}</div>
               <div className="mt-2 text-sm text-fg-2">cards from {banks.length} issuers, {freeCount} with no annual fee</div>
             </div>
             <div className="rounded-3xl border border-line bg-surface p-7 md:col-span-2">
               <div className="eyebrow">Independent</div>
-              <div className="mt-6 text-3xl font-semibold tracking-tight">0 affiliate links</div>
+              <div className="mt-6 text-2xl font-semibold tracking-tight">0 affiliate links</div>
               <div className="mt-2 text-sm text-fg-2">Bank links go to the issuer&apos;s own page. No card is ranked higher for payment.</div>
             </div>
             <div className="rounded-3xl border border-line bg-surface p-7 md:col-span-2">
               <div className="eyebrow">Explainable</div>
-              <div className="mt-6 text-3xl font-semibold tracking-tight">Every pick has reasons</div>
+              <div className="mt-6 text-2xl font-semibold tracking-tight">Every pick has reasons</div>
               <div className="mt-2 text-sm text-fg-2">The advisor uses plain keyword rules, not a black box, so you can see why.</div>
             </div>
             <div className="rounded-3xl border border-line bg-surface p-7 md:col-span-2">
               <div className="eyebrow">Checked</div>
-              <div className="mt-6 text-3xl font-semibold tracking-tight">{verifiedCards.length} issuer-checked</div>
+              <div className="mt-6 text-2xl font-semibold tracking-tight">{verifiedCards.length} issuer-checked</div>
               <div className="mt-2 text-sm text-fg-2">Core fees and benefits confirmed against the bank&apos;s own page, with the date shown.</div>
             </div>
           </div>
@@ -164,7 +164,7 @@ export default function HomePage() {
 
       {/* Statement */}
       <section className="my-32 overflow-hidden text-center md:my-44" aria-label="CreditWise promise">
-        <p className="statement text-5xl font-semibold leading-[1.02] md:text-8xl">
+        <p className="statement text-4xl font-semibold leading-[1.04] md:text-6xl">
           Every swipe should<br /><span className="serif-accent text-gradient">earn its keep.</span>
         </p>
         <p className="mx-auto mt-6 max-w-md text-sm text-fg-2 md:text-base">Rewards after fees, worked out for how you actually spend.</p>
@@ -176,7 +176,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <div className="eyebrow">Popular starting points</div>
-              <h2 className="mt-2 text-3xl font-semibold md:text-4xl">Worth comparing <span className="serif-accent">first</span></h2>
+              <h2 className="mt-2 text-2xl font-semibold md:text-3xl">Worth comparing <span className="serif-accent">first</span></h2>
             </div>
             <Link href="/explore" className="text-sm font-medium text-fg-2 transition hover:text-fg">See all →</Link>
           </div>
@@ -203,7 +203,7 @@ export default function HomePage() {
           <div className="relative flex flex-wrap items-end justify-between gap-4">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-pos/30 bg-pos-soft px-3 py-1 text-xs font-medium text-pos"><span className="h-1.5 w-1.5 rounded-full bg-pos" /> Issuer-source checked</div>
-              <h2 className="mt-4 text-3xl font-semibold md:text-4xl">{verifiedCards.length} cards checked against <span className="serif-accent">issuer pages</span></h2>
+              <h2 className="mt-4 text-2xl font-semibold md:text-3xl">{verifiedCards.length} cards checked against <span className="serif-accent">issuer pages</span></h2>
               <p className="mt-2 max-w-2xl text-sm text-fg-2">Benefits and fees below were checked against issuer sources on September 15, 2026. Terms can change, so each card keeps its issuer source for checking the latest details.</p>
             </div>
             <Link href="/explore" className="text-sm font-medium text-fg-2 transition hover:text-fg">Explore all {cards.length} cards →</Link>
@@ -225,7 +225,7 @@ export default function HomePage() {
       <ScrollReveal>
         <section className="mt-28">
           <div className="eyebrow">Not sure where to start?</div>
-          <h2 className="mt-2 text-3xl font-semibold md:text-4xl">Pick the tool for <span className="serif-accent">what you know</span></h2>
+          <h2 className="mt-2 text-2xl font-semibold md:text-3xl">Pick the tool for <span className="serif-accent">what you know</span></h2>
           <div className="scroll-pop-grid mt-8 grid gap-4 md:grid-cols-3">
             {[
               { t: "I want a recommendation", d: "Enter your monthly spending and get ranked cards with reasons.", href: "/recommend", c: "Start here" },
@@ -247,7 +247,7 @@ export default function HomePage() {
         <section className="ring-glow relative mt-28 overflow-hidden rounded-3xl bg-surface px-6 py-14 text-center md:py-20">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_50%_0%,color-mix(in_oklab,var(--color-brand)_25%,transparent),transparent_70%)]" />
           <div className="relative">
-            <h2 className="text-4xl font-semibold md:text-6xl">Your best card is <span className="serif-accent text-gradient">a few numbers away.</span></h2>
+            <h2 className="text-3xl font-semibold md:text-4xl">Your best card is <span className="serif-accent text-gradient">a few numbers away.</span></h2>
             <p className="mx-auto mt-4 max-w-md text-fg-2">Tell CreditWise roughly how you spend and get a ranked shortlist in minutes.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Button href="/recommend" size="lg">Find my best card →</Button>

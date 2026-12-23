@@ -43,8 +43,8 @@ export function HeroMeter({ cards }: { cards: CreditCard[] }) {
         <div className="mt-5 grid items-center gap-5 sm:grid-cols-[1fr_auto]">
           <div>
             <div className="text-sm text-fg-2">Best card for you could earn</div>
-            <div className="mt-1 text-5xl font-semibold tabular tracking-tight sm:text-6xl">
-              <span className="text-gradient">{inr(Math.max(0, top?.v.net ?? 0))}</span><span className="text-xl text-muted">/yr</span>
+            <div className="mt-1 text-4xl font-semibold tabular tracking-tight sm:text-5xl">
+              <span className="text-gradient">{inr(Math.max(0, top?.v.net ?? 0))}</span><span className="text-lg text-muted">/yr</span>
             </div>
             <div className="mt-1 text-xs text-muted">after fees, with {top?.card.name} ({top?.card.bank})</div>
           </div>
