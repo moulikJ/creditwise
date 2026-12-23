@@ -7,7 +7,7 @@ export async function Shell({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
   return (
     <div className="relative min-h-screen bg-bg text-fg">
-      <div className="backdrop" aria-hidden="true" />
+      <div className="backdrop" aria-hidden="true"><div className="grain" /></div>
       <SmoothScroll />
       <Header user={user ? { name: user.name, role: user.role } : null} />
       <main className="page-enter relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">{children}</main>

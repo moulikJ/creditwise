@@ -5,6 +5,7 @@ import { CardArt, Button, inr } from "@/components/ui";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { SpotlightLink } from "@/components/spotlight";
 import { CategoryIcon } from "@/components/icons";
+import { HeroMeter } from "@/components/hero-meter";
 import { cardRepo } from "@/lib/repo";
 import { CARD_CATEGORIES } from "@/lib/types";
 
@@ -32,12 +33,12 @@ export default function HomePage() {
   return (
     <Shell>
       {/* Hero */}
-      <section className="hero-section relative grid items-center gap-12 pb-10 pt-6 md:grid-cols-[1.05fr_.95fr] md:pt-14">
+      <section className="hero-section relative grid items-center gap-12 pb-10 pt-6 lg:grid-cols-[1.1fr_.9fr] lg:gap-16 md:pt-16">
         <ScrollReveal className="relative">
           <Link href="/methodology" className="glass inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs text-fg-2 transition hover:text-fg">
             <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_var(--color-accent)]" /> Rewards after fees, with the maths shown <span aria-hidden="true">→</span>
           </Link>
-          <h1 className="mt-6 text-[2.75rem] font-semibold leading-[1.02] sm:text-6xl md:text-[4.5rem]">
+          <h1 className="mt-6 text-[3rem] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-7xl xl:text-[5.75rem]">
             <span className="hero-line"><span>Find the card</span></span>
             <span className="hero-line"><span>that <span className="serif-accent text-gradient pr-1">pays you</span></span></span>
             <span className="hero-line"><span>the most.</span></span>
@@ -56,29 +57,10 @@ export default function HomePage() {
           </dl>
         </ScrollReveal>
 
-        <ScrollReveal className="relative hidden md:block" delay={120}>
-          <div className="hero-parallax relative mx-auto h-[440px] max-w-xl">
-            <div className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand opacity-30 blur-[90px]" />
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[360px]">
-              {featured.map((c, i) => (
-                <div
-                  key={c.id}
-                  className="hero-fan absolute"
-                  style={{ left: `${12 + i * 70}px`, top: `${30 + i * 34}px`, zIndex: i + 1, "--i": i } as CSSProperties}
-                >
-                  <div style={{ transform: `rotate(${i * 3 - 6}deg)` }}>
-                    <div className="hero-float" style={{ animationDelay: `${i * -1.5}s` }}><CardArt card={c} className="h-48 w-[19rem]" /></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="glass absolute bottom-2 right-0 z-20 w-[280px] rounded-2xl border border-line p-4 shadow-2xl">
-              <div className="eyebrow">How it ranks</div>
-              <div className="mt-2 text-sm font-medium">Net value = rewards + perks − fee</div>
-              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-2"><div className="h-full w-3/4 rounded-full bg-gradient-to-r from-brand to-accent" /></div>
-            </div>
-          </div>
-        </ScrollReveal>
+        <div className="relative">
+          <div className="pointer-events-none absolute -inset-10 rounded-full bg-brand opacity-20 blur-[100px]" />
+          <HeroMeter cards={cards} />
+        </div>
       </section>
 
       {/* Banks covered */}
@@ -114,29 +96,68 @@ export default function HomePage() {
         </section>
       </ScrollReveal>
 
-      {/* How it works */}
-      <ScrollReveal>
-        <section className="mt-28 overflow-hidden rounded-3xl border border-line bg-surface p-6 md:p-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <div className="eyebrow">Three steps, not three hours</div>
-              <h2 className="mt-2 text-3xl font-semibold md:text-4xl">From confused to <span className="serif-accent text-gradient">confident</span></h2>
-              <p className="mt-2 max-w-xl text-sm text-fg-2">You don&apos;t need to understand every credit-card term before choosing one.</p>
-            </div>
-            <Button href="/recommend" size="sm">Try the recommender →</Button>
+      {/* How it works: cards stack as you scroll */}
+      <section className="mt-32">
+        <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
+          <div className="lg:sticky lg:top-28 lg:h-fit">
+            <div className="eyebrow">Three steps, not three hours</div>
+            <h2 className="mt-3 text-4xl font-semibold tracking-[-0.035em] md:text-6xl">From confused to <span className="serif-accent text-gradient">confident.</span></h2>
+            <p className="mt-4 max-w-sm text-fg-2">You don&apos;t need to understand every credit-card term before choosing one.</p>
+            <div className="mt-8"><Button href="/recommend">Try the recommender →</Button></div>
           </div>
-          <div className="scroll-pop-grid mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
+          <div className="space-y-6">
             {[
-              { step: "01", title: "Tell us how you spend", body: "Add rough monthly numbers. No bank statements or complicated forms." },
-              { step: "02", title: "We do the maths", body: "Rewards, caps, fee waivers and the preferences you care about." },
-              { step: "03", title: "See what fits", body: "A ranked shortlist with the yearly value and the reasons behind it." },
-            ].map((x) => (
-              <div key={x.step} className="bg-surface p-6">
-                <div className="font-mono text-sm text-brand">{x.step}</div>
-                <h3 className="mt-6 text-lg font-medium">{x.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-fg-2">{x.body}</p>
+              { step: "01", title: "Tell us how you spend", body: "Add rough monthly numbers by category. No bank statements, no documents, no sign-up needed.", tag: "About a minute" },
+              { step: "02", title: "We do the maths", body: "Every card's rewards, monthly caps, fee waivers and your preferences, worked out with rules you can read.", tag: `${cards.length} cards compared` },
+              { step: "03", title: "See what fits", body: "A ranked shortlist with the yearly value after fees and the reasons each card made the cut.", tag: "Reasons included" },
+            ].map((x, i) => (
+              <div key={x.step} className="stack-card overflow-hidden rounded-3xl border border-line bg-surface p-7 shadow-[0_-20px_60px_-30px_rgb(0_0_0/0.7)] md:p-9" style={{ "--n": i } as CSSProperties}>
+                <div className="flex items-start justify-between gap-6">
+                  <div className="numeral">{x.step}</div>
+                  <span className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-fg-2">{x.tag}</span>
+                </div>
+                <h3 className="mt-8 text-2xl font-semibold tracking-tight md:text-3xl">{x.title}</h3>
+                <p className="mt-3 max-w-md text-fg-2">{x.body}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why it's different: bento */}
+      <ScrollReveal>
+        <section className="mt-32">
+          <div className="eyebrow">Why CreditWise</div>
+          <h2 className="mt-3 max-w-3xl text-4xl font-semibold tracking-[-0.035em] md:text-6xl">Built to show the working, <span className="serif-accent">not hide it.</span></h2>
+          <div className="scroll-pop-grid mt-10 grid gap-4 md:grid-cols-6">
+            <div className="relative overflow-hidden rounded-3xl border border-line bg-surface p-7 md:col-span-4">
+              <div className="eyebrow">The formula</div>
+              <div className="mt-6 font-mono text-xl leading-relaxed md:text-3xl">
+                <span className="text-pos">rewards</span> <span className="text-muted">+</span> <span className="text-brand">perks</span> <span className="text-muted">−</span> <span className="text-neg">fee</span> <span className="text-muted">=</span> <span className="text-gradient font-semibold">net value</span>
+              </div>
+              <p className="mt-6 max-w-md text-sm text-fg-2">Caps and fee waivers are applied before anything is ranked, so a big headline rate never hides a big fee.</p>
+              <Link href="/methodology" className="mt-6 inline-block text-sm font-medium text-brand">Read the methodology →</Link>
+            </div>
+            <div className="rounded-3xl border border-line bg-surface p-7 md:col-span-2">
+              <div className="eyebrow">Coverage</div>
+              <div className="mt-6 text-7xl font-semibold tracking-[-0.05em] tabular">{cards.length}</div>
+              <div className="mt-2 text-sm text-fg-2">cards from {banks.length} issuers, {freeCount} with no annual fee</div>
+            </div>
+            <div className="rounded-3xl border border-line bg-surface p-7 md:col-span-2">
+              <div className="eyebrow">Independent</div>
+              <div className="mt-6 text-3xl font-semibold tracking-tight">0 affiliate links</div>
+              <div className="mt-2 text-sm text-fg-2">Bank links go to the issuer&apos;s own page. No card is ranked higher for payment.</div>
+            </div>
+            <div className="rounded-3xl border border-line bg-surface p-7 md:col-span-2">
+              <div className="eyebrow">Explainable</div>
+              <div className="mt-6 text-3xl font-semibold tracking-tight">Every pick has reasons</div>
+              <div className="mt-2 text-sm text-fg-2">The advisor uses plain keyword rules, not a black box, so you can see why.</div>
+            </div>
+            <div className="rounded-3xl border border-line bg-surface p-7 md:col-span-2">
+              <div className="eyebrow">Checked</div>
+              <div className="mt-6 text-3xl font-semibold tracking-tight">{verifiedCards.length} issuer-checked</div>
+              <div className="mt-2 text-sm text-fg-2">Core fees and benefits confirmed against the bank&apos;s own page, with the date shown.</div>
+            </div>
           </div>
         </section>
       </ScrollReveal>
