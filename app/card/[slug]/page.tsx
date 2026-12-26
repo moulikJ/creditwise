@@ -107,8 +107,8 @@ export default async function CardDetail({ params }: { params: Promise<{ slug: s
           <div className="rounded-2xl border border-line bg-surface p-5">
             <div className="text-sm font-semibold">Eligibility</div>
             <dl className="mt-3 space-y-2 text-sm">
-              <Row k="Min. income" v={inr(card.minIncomeAnnual) + "/yr"} />
-              <Row k="Min. credit score" v={String(card.minCreditScore)} />
+              <Row k="Min. income" v={card.minIncomeAnnual ? inr(card.minIncomeAnnual) + "/yr" : "Not stated by bank"} />
+              <Row k="Min. credit score" v={card.minCreditScore ? String(card.minCreditScore) : "Not stated by bank"} />
               <Row k="Min. age" v={card.minAge + " yrs"} />
               <Row k="Fee waiver" v={card.annualFeeWaiver ? "Spend " + inr(card.annualFeeWaiver) : "—"} />
             </dl>
