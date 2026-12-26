@@ -52,21 +52,32 @@ export function ScrollScene({
       el.style.height = `${dist + window.innerHeight}px`;
     };
 
-    const update = () => {
-      frame = 0;
+    // Progress eases towards where the page is, so a notched mouse wheel
+    // (which jumps 100px at a time on Windows) still gives smooth motion.
+    let target = 0;
+    let current = -1;
+    const read = () => {
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
       let p: number;
       if (mode === "pin" || mode === "horizontal") p = -r.top / Math.max(1, r.height - vh);
       else if (mode === "exit") p = -r.top / Math.max(1, r.height);
       else p = (vh - r.top) / (vh + r.height);
-      p = Math.min(1, Math.max(0, p));
-      el.style.setProperty("--p", p.toFixed(4));
-      if (steps > 0) el.dataset.step = String(Math.min(steps - 1, Math.floor(p * steps)));
+      return Math.min(1, Math.max(0, p));
     };
+    const tick = () => {
+      frame = 0;
+      target = read();
+      if (steps > 0) el.dataset.step = String(Math.min(steps - 1, Math.floor(target * steps)));
+      const diff = target - current;
+      current = current < 0 || reduce.matches || Math.abs(diff) < 0.0008 ? target : current + diff * 0.16;
+      el.style.setProperty("--p", current.toFixed(4));
+      if (current !== target) frame = requestAnimationFrame(tick);
+    };
+    const update = tick;
 
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+      if (!frame) frame = requestAnimationFrame(tick);
     };
     const onResize = () => {
       measure();

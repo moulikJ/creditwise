@@ -514,3 +514,9 @@ body { overflow-x: clip; }
   .story-layer { visibility: visible; }
   .hscroll { height: auto; }
 }
+
+/* Keep the heavy hero layers on the graphics card so they don't flicker or stutter */
+.spotlight { will-change: transform, opacity; transform: translateZ(0); }
+.hero-grid, .hero-bg canvas { transform: translateZ(0); }
+.gallery-tile, .hscroll-track { will-change: transform; backface-visibility: hidden; }
+.hero-card { backface-visibility: hidden; }
