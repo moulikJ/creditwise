@@ -92,7 +92,7 @@ export default function HomePage() {
             </Link>
             <h1 className="mt-6 text-[2.4rem] font-semibold leading-[1.04] tracking-[-0.035em] sm:text-5xl xl:text-[4rem]">
               {"Find the card that pays you the most.".split(" ").map((w, i) => (
-                <span key={i} className={`blur-word ${w === "pays" || w === "you" ? "text-brand" : ""}`} style={v({ "--i": i })}>{w} </span>
+                <span key={i}><span className={`blur-word ${w === "pays" || w === "you" ? "text-brand" : ""}`} style={v({ "--i": i })}>{w}</span>{" "}</span>
               ))}
             </h1>
             <p className="fade-up mt-6 max-w-lg text-base leading-7 text-fg-2 md:text-lg md:leading-8" style={v({ "--d": "700ms" })}>
@@ -155,7 +155,7 @@ export default function HomePage() {
       </section>
 
       {/* ---------- Pinned story: how it works ---------- */}
-      <ScrollScene mode="pin" steps={3} label="How it works" className="story full-bleed mt-24">
+      <ScrollScene mode="pin" steps={3} label="How it works" className="story full-bleed">
         <div className="story-frame">
           <div className="mx-auto grid h-full w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[.9fr_1.1fr]">
             <div className="min-w-0">
@@ -224,7 +224,7 @@ export default function HomePage() {
       {/* ---------- Statement that lights up as you scroll ---------- */}
       <ScrollScene mode="pin" label="What CreditWise is for" className="reveal full-bleed">
         <div className="reveal-frame">
-          <p className="mx-auto flex max-w-4xl flex-wrap justify-center px-6 text-center text-2xl font-semibold leading-snug md:text-4xl md:leading-tight">
+          <p className="mx-auto flex max-w-4xl flex-wrap justify-center px-6 text-center text-2xl font-semibold leading-snug md:text-4xl md:leading-tight xl:text-5xl">
             {words.map((w, i) => (
               <span key={i} className="reveal-word" style={v({ "--s": i / words.length, "--n": words.length })}>{w}&nbsp;</span>
             ))}
@@ -264,7 +264,7 @@ export default function HomePage() {
       </ScrollScene>
 
       {/* ---------- Bento ---------- */}
-      <section className="mt-24" aria-label="Why CreditWise">
+      <section className="after-hscroll" aria-label="Why CreditWise">
         <div className="eyebrow">Why CreditWise</div>
         <h2 className="mt-2 max-w-3xl text-2xl font-semibold md:text-3xl">Built to show the working, not hide it.</h2>
         <ScrollScene mode="view" className="bento mt-10 grid gap-4 md:grid-cols-6">

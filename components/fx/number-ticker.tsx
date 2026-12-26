@@ -20,7 +20,7 @@ export function NumberTicker({ value, prefix = "", suffix = "", className = "", 
         io.disconnect();
         const start = performance.now();
         const tick = (now: number) => {
-          const t = Math.min(1, (now - start) / duration);
+          const t = Math.min(1, Math.max(0, (now - start) / duration));
           const eased = 1 - Math.pow(1 - t, 4);
           el.textContent = fmt(value * eased);
           if (t < 1) raf = requestAnimationFrame(tick);

@@ -471,3 +471,18 @@ body { overflow-x: clip; }
   .blur-word, .fade-up, .spotlight, .shiny-text, .shine-btn::after, .beam::after, .scroll-cue span, .hero-stage, .hero-card, .hero-chip, .story[data-step="2"] .rank-row { animation: none !important; }
   .cta-light { transform: none; opacity: 1; }
 }
+
+/* Fine-tuning after a look in the browser */
+.story-layer { transition: opacity 0.25s ease, transform 0.35s ease; }
+.story[data-step="0"] .story-layer[data-i="0"], .story[data-step="1"] .story-layer[data-i="1"], .story[data-step="2"] .story-layer[data-i="2"] { transition: opacity 0.45s ease 0.22s, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.22s; }
+.reveal, .hscroll { margin-top: -15svh; }
+.after-hscroll { margin-top: 2rem; }
+@media (min-width: 1024px) {
+  .reveal { margin-top: -38svh; }
+  .hscroll { margin-top: -36svh; }
+  .after-hscroll { margin-top: -14svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .hscroll { margin-top: 0; }
+  .after-hscroll { margin-top: 4rem; }
+}
