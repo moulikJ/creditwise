@@ -42,7 +42,7 @@ export function ScrollScene({
       const track = el.querySelector<HTMLElement>("[data-track]");
       const frameEl = el.querySelector<HTMLElement>("[data-frame]");
       if (!track || !frameEl) return;
-      if (reduce.matches) {
+      if (reduce.matches || window.innerWidth < 768) {
         el.style.height = "";
         el.style.setProperty("--dist", "0px");
         return;

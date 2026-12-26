@@ -36,7 +36,7 @@ export function Particles({ className = "", quantity = 80, color = "#f59e0b", st
       cv.width = w * dpr; cv.height = h * dpr;
       cv.style.width = `${w}px`; cv.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = w < 640 ? Math.round(quantity * 0.5) : quantity;
+      const n = w < 640 ? Math.round(quantity * 0.35) : quantity;
       dots = Array.from({ length: n }, make);
     };
     const draw = () => {
@@ -59,7 +59,7 @@ export function Particles({ className = "", quantity = 80, color = "#f59e0b", st
         if (d.x < -10 || d.x > w + 10 || d.y < -10 || d.y > h + 10) dots[i] = make();
       });
       draw();
-      raf = requestAnimationFrame(step);
+      if (visible) raf = requestAnimationFrame(step);
     };
     const onMove = (e: MouseEvent) => {
       const r = cv.getBoundingClientRect();
@@ -69,11 +69,18 @@ export function Particles({ className = "", quantity = 80, color = "#f59e0b", st
     const onResize = () => { init(); if (reduce) draw(); };
 
     init();
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (visible && !reduce) raf = requestAnimationFrame(step);
+    });
+    io.observe(box);
     if (reduce) draw();
-    else raf = requestAnimationFrame(step);
     window.addEventListener("resize", onResize);
     window.addEventListener("mousemove", onMove);
     return () => {
+      io.disconnect();
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("mousemove", onMove);

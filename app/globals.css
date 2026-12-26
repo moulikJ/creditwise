@@ -177,7 +177,6 @@ a:hover .card-art::after { animation: cw-sheen 900ms ease-out; }
 .hero-line { display: block; }
 
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
 
   /* Hero headline: each line rises out of a mask. */
   .hero-line { overflow: hidden; padding-bottom: 0.06em; }
@@ -485,4 +484,33 @@ body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .reveal, .hscroll { margin-top: 0; }
   .after-hscroll { margin-top: 4rem; }
+}
+
+/* Smoothness pass: fewer things repainting on every scroll frame */
+.hero-stage { animation: none; }
+.hero-card { filter: none; will-change: transform; }
+.hero-card .card-art { box-shadow: 0 30px 50px -24px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.22); }
+.hero-copy, .hero-chip, .bento-tile, .goal-in { will-change: transform, opacity; }
+.story-layer { visibility: hidden; transition: opacity 0.2s ease, transform 0.3s ease, visibility 0s linear 0.2s; }
+.story[data-step="0"] .story-layer[data-i="0"], .story[data-step="1"] .story-layer[data-i="1"], .story[data-step="2"] .story-layer[data-i="2"] { visibility: visible; transition: opacity 0.4s ease 0.2s, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s, visibility 0s linear 0.2s; }
+.hscroll { height: 260vh; }
+
+/* Phones: shorter pinned stretches, and the card gallery becomes a normal swipe row */
+@media (max-width: 767px) {
+  .story { height: 240vh; }
+  .reveal { height: 160vh; }
+  .hscroll { height: auto; margin-top: 0; }
+  .hscroll-frame { position: relative; height: auto; padding: 3rem 0 1rem; overflow: visible; }
+  .hscroll-track { transform: none; width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .hscroll-track::-webkit-scrollbar { display: none; }
+  .gallery-tile { transform: none; scroll-snap-align: start; scroll-margin-left: 1rem; width: 78vw; max-width: 300px; }
+  .hscroll-bar { display: none; }
+  .after-hscroll { margin-top: 3rem; }
+  .reveal-frame p { font-size: 1.5rem; }
+  .story-panel { padding: 1.25rem; }
+  .hero-copy { opacity: calc(1 - var(--p) * 0.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-layer { visibility: visible; }
+  .hscroll { height: auto; }
 }

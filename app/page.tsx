@@ -109,14 +109,14 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hero-stage relative mx-auto aspect-[1.1] w-full max-w-[460px]" aria-hidden="true">
+          <div className="hero-stage relative mx-auto aspect-[1.1] w-full max-w-[340px] sm:max-w-[460px]" aria-hidden="true">
             <div className="hero-glow" />
             {heroCards.map((c, i) => (
               <div key={c.id} className="hero-card" style={v({ "--i": i })}>
                 <CardArt card={c} className="aspect-[1.586] w-full" />
               </div>
             ))}
-            <div className="hero-chip glass rounded-2xl border border-line px-4 py-3 text-left">
+            <div className="hero-chip rounded-2xl border border-line bg-surface px-4 py-3 text-left">
               <div className="eyebrow">Top pick at {inr(MONTHLY)}/month</div>
               <div className="mt-1 font-mono text-xl font-semibold text-brand">{inr(best.val.net)}<span className="text-sm text-muted">/yr</span></div>
               <div className="text-[11px] text-muted">after fees · {best.card.name}</div>
