@@ -3,6 +3,7 @@ import path from "path";
 import { CARDS as SEED_CARDS, ARTICLES as SEED_ARTICLES } from "./seed";
 import { VERIFIED_CARDS } from "./verified-cards";
 import { NEW_CARDS } from "./new-cards";
+import { MORE_CARDS } from "./more-cards";
 import { CreditCard, User, Favorite, RecommendationRecord, AnalyticsEvent } from "./types";
 
 // ============================================================================
@@ -24,7 +25,7 @@ interface DB {
 }
 
 // Verified entries replace any seed entry with the same id, so no card shows twice.
-const EXTRA = [...VERIFIED_CARDS, ...NEW_CARDS];
+const EXTRA = [...VERIFIED_CARDS, ...NEW_CARDS, ...MORE_CARDS];
 const VERIFIED_IDS = new Set(EXTRA.map((c) => c.id));
 const ALL_CARDS = [...SEED_CARDS.filter((c) => !VERIFIED_IDS.has(c.id)), ...EXTRA];
 
